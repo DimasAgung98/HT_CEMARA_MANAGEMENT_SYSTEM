@@ -1,0 +1,4020 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>High Table | Vikrama</title>
+  <link rel="icon" href="https://i.ibb.co.com/h1X1sJPG/vk.png">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.5/babel.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+    rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      /* ── Light Theme Backgrounds ── */
+      --bg-void: #ffffff;
+      --bg-deep: #f5f5f5;
+      --bg-surface: #f0f0f0;
+      --bg-raised: #ebebeb;
+      --bg-card: #e8e8e8;
+      --bg-hover: #e2e2e2;
+
+      /* ── Borders ── */
+      --border: rgba(0, 0, 0, 0.08);
+      --border-mid: rgba(0, 0, 0, 0.13);
+      --border-accent: rgba(30, 30, 30, 0.28);
+
+      /* ── Accent / "Gold" → now dark charcoal ── */
+      --gold: #4a4a4a;
+      --gold-light: #1a1a1a;
+      --gold-dim: rgba(30, 30, 30, 0.07);
+      --gold-glow: rgba(30, 30, 30, 0.14);
+
+      /* ── Primary ── */
+      --primary: #111111;
+      --primary-container: #444444;
+      --on-primary: #ffffff;
+
+      /* ── Semantic colors (kept vivid for legibility on light bg) ── */
+      --red: #b91c1c;
+      --red-light: #dc2626;
+      --red-dim: rgba(185, 28, 28, 0.10);
+      --error: #dc2626;
+      --green: #15803d;
+      --green-light: #16a34a;
+      --green-dim: rgba(21, 128, 61, 0.10);
+      --blue: #1d4ed8;
+      --blue-light: #2563eb;
+      --blue-dim: rgba(29, 78, 216, 0.10);
+      --amber: #b45309;
+      --amber-light: #d97706;
+      --amber-dim: rgba(180, 83, 9, 0.10);
+      --purple: #6d28d9;
+      --purple-light: #7c3aed;
+      --purple-dim: rgba(109, 40, 217, 0.10);
+
+      /* ── Text ── */
+      --text-primary: #0a0a0a;
+      --text-secondary: #525252;
+      --text-muted: #a3a3a3;
+      --on-surface: #171717;
+      --on-surface-variant: #525252;
+      --surface-container-low: #f5f5f5;
+      --outline-variant: #d4d4d4;
+
+      --radius: 12px;
+      --radius-lg: 16px;
+    }
+
+    html,
+    body,
+    #root {
+      height: 100%;
+    }
+
+    body {
+      /* background: var(--bg-void); */
+      background: #ededed;
+      color: var(--text-primary);
+      font-family: 'Poppins', sans-serif;
+      font-size: 13.5px;
+      overflow: hidden;
+    }
+
+    /* ── NO noise texture ── */
+
+    ::-webkit-scrollbar {
+      width: 3px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: rgba(0, 0, 0, 0.15);
+      border-radius: 2px;
+    }
+
+    .serif {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .headline {
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .app-layout {
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      width: 240px;
+      min-width: 240px;
+      background: #f5f5f5;
+      border-right: 1px solid rgba(0, 0, 0, 0.08);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      z-index: 60;
+    }
+
+    .sidebar::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(30, 30, 30, 0.2), transparent);
+    }
+
+    .sidebar-logo {
+      padding: 28px 20px 24px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .logo-eyebrow {
+      font-family: 'Poppins', sans-serif;
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      color: rgba(0, 0, 0, 0.4);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .logo-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: var(--primary);
+      text-transform: uppercase;
+    }
+
+    .logo-sub {
+      font-size: 9px;
+      color: rgba(0, 0, 0, 0.35);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-top: 3px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 400;
+    }
+
+    .nav-section {
+      padding: 16px 8px;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .nav-group-label {
+      font-size: 9px;
+      letter-spacing: 0.22em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      padding: 0 12px 10px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      cursor: pointer;
+      color: rgba(0, 0, 0, 0.4);
+      transition: all 0.2s;
+      margin-bottom: 2px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-weight: 600;
+      border-right: 2px solid transparent;
+      border-radius: 8px 0 0 8px;
+    }
+
+    .nav-item:hover {
+      background: rgba(0, 0, 0, 0.05);
+      color: var(--primary);
+    }
+
+    .nav-item.active {
+      color: var(--primary);
+      border-right-color: var(--primary);
+      background: linear-gradient(to right, rgba(0, 0, 0, 0.07), transparent);
+    }
+
+    .nav-item-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-icon {
+      width: 20px;
+      text-align: center;
+    }
+
+    .nav-badge {
+      background: rgba(0, 0, 0, 0.08);
+      color: var(--primary);
+      font-size: 9px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+    }
+
+    .nav-badge-alert {
+      background: var(--amber-dim);
+      color: var(--amber-light);
+      font-size: 9px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 10px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .sidebar-footer {
+      padding: 14px 12px;
+      border-top: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .user-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.04);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .user-monogram {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #e0e0e0, #c8c8c8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Poppins', sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary);
+      flex-shrink: 0;
+      border: 1px solid rgba(0, 0, 0, 0.10);
+      overflow: hidden;
+    }
+
+    .user-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .user-role {
+      font-size: 9px;
+      color: rgba(0, 0, 0, 0.4);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .main-content {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── TOPBAR ── */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 32px;
+      height: 72px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      box-shadow: 0 2px 16px rgba(0, 0, 0, 0.06);
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .topbar-search {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 0, 0, 0.04);
+      border-radius: 10px;
+      padding: 9px 14px;
+      width: 240px;
+      border: 1px solid rgba(0, 0, 0, 0.09);
+      transition: border-color 0.2s;
+    }
+
+    .topbar-search:focus-within {
+      border-color: rgba(0, 0, 0, 0.22);
+    }
+
+    .topbar-search input {
+      background: none;
+      border: none;
+      outline: none;
+      color: var(--on-surface);
+      font-size: 11px;
+      font-family: 'Poppins', sans-serif;
+      letter-spacing: 0.04em;
+      width: 100%;
+    }
+
+    .topbar-search input::placeholder {
+      color: rgba(0, 0, 0, 0.28);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .topbar-icon-btn {
+      background: rgba(0, 0, 0, 0.04);
+      border: 1px solid rgba(0, 0, 0, 0.09);
+      cursor: pointer;
+      color: rgba(0, 0, 0, 0.5);
+      transition: all 0.2s;
+      padding: 8px;
+      border-radius: 9px;
+      position: relative;
+    }
+
+    .topbar-icon-btn:hover {
+      color: var(--primary);
+      background: rgba(0, 0, 0, 0.08);
+      border-color: rgba(0, 0, 0, 0.16);
+    }
+
+    .topbar-icon-btn .notif-dot {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--amber-light);
+      border: 1.5px solid #ffffff;
+      animation: pulse 2s infinite;
+    }
+
+    .page-heading {
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--on-surface);
+    }
+
+    .content-area {
+      padding: 32px 36px;
+      flex: 1;
+    }
+
+    /* ── BENTO CARDS ── */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .bento-card {
+      background: #2a2a2a;
+      padding: 32px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.3s;
+      cursor: default;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    }
+
+    .bento-card:hover {
+      background: #333333;
+      border-color: rgba(255, 255, 255, 0.2);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .bento-card.gold-card {
+      background: linear-gradient(135deg, #1a1a1a 0%, #3a3a3a 100%);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .bento-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 24px;
+    }
+
+    .bento-label {
+      font-family: 'Poppins', sans-serif;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.6);
+      margin-bottom: 6px;
+    }
+
+    .bento-label.dark {
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .bento-value {
+      font-family: 'Poppins', sans-serif;
+      font-size: 46px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1;
+    }
+
+    .bento-value.dark {
+      color: #ffffff;
+    }
+
+    .bento-icon {
+      opacity: 0.25;
+      font-size: 30px;
+      color: #ffffff !important;
+    }
+
+    .bento-footer {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pulse-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.5);
+      animation: pulse 2s infinite;
+    }
+
+    .pulse-dot.dark {
+      background: rgba(255, 255, 255, 0.5);
+    }
+
+    .bento-footer-text {
+      font-size: 9px;
+      font-family: 'Poppins', sans-serif;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.55);
+    }
+
+    .bento-footer-text.dark {
+      color: rgba(255, 255, 255, 0.55);
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1)
+      }
+
+      50% {
+        opacity: 0.5;
+        transform: scale(1.4)
+      }
+    }
+
+    .bento-progress-track {
+      height: 4px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: visible;
+      margin-top: 8px;
+      border-radius: 4px;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.2);
+    }
+
+    .bento-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #a855f7, #e879f9);
+      border-radius: 4px;
+      position: relative;
+      box-shadow: 0 0 10px rgba(168, 85, 247, 0.6);
+    }
+
+    /* ── STAT CARDS ── */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .stat-card {
+      background: #2a2a2a;
+      padding: 24px 26px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-left: 2px solid rgba(255, 255, 255, 0.3);
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .stat-card:hover {
+      background: #333333;
+      border-color: rgba(255, 255, 255, 0.2);
+      border-left-color: rgba(255, 255, 255, 0.7);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .stat-card.red-accent {
+      border-left-color: rgba(220, 38, 38, 0.7);
+    }
+
+    .stat-label {
+      font-family: 'Poppins', sans-serif;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.6);
+      margin-bottom: 10px;
+    }
+
+    .stat-value {
+      font-family: 'Poppins', sans-serif;
+      font-size: 34px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1;
+    }
+
+    .stat-value.red {
+      color: var(--error);
+    }
+
+    .stat-value.white {
+      color: #ffffff;
+    }
+
+    .stat-sub {
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.4);
+      margin-top: 6px;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* ── BUTTONS ── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 20px;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+      font-family: 'Poppins', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-radius: 9px;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #1a1a1a, #404040);
+      color: #ffffff;
+    }
+
+    .btn-gold:hover {
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+      filter: brightness(1.1);
+    }
+
+    .btn-ghost {
+      background: rgba(0, 0, 0, 0.04);
+      color: rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(0, 0, 0, 0.10);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(0, 0, 0, 0.08);
+      color: var(--primary);
+    }
+
+    .btn-danger {
+      background: rgba(220, 38, 38, 0.08);
+      color: var(--error);
+      border: 1px solid rgba(220, 38, 38, 0.22);
+    }
+
+    .btn-danger:hover {
+      background: rgba(220, 38, 38, 0.14);
+    }
+
+    .btn-sm {
+      padding: 6px 13px;
+      font-size: 9px;
+    }
+
+    .btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* ── TABLE ── */
+    .table-wrap {
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      border-radius: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    thead tr {
+      background: rgba(0, 0, 0, 0.025);
+    }
+
+    th {
+      padding: 14px 20px;
+      text-align: left;
+      font-family: 'Poppins', sans-serif;
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: rgba(0, 0, 0, 0.38);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    td {
+      padding: 15px 20px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      font-size: 13px;
+      color: var(--on-surface);
+      vertical-align: middle;
+      font-family: 'Poppins', sans-serif;
+      background: #ffffff;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover td {
+      background: rgba(0, 0, 0, 0.02);
+    }
+
+    /* ── BADGES ── */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+
+    .b-official {
+      background: rgba(21, 128, 61, 0.10);
+      color: var(--green-light);
+      border: 1px solid rgba(22, 163, 74, 0.25);
+    }
+
+    .b-trial {
+      background: rgba(180, 83, 9, 0.10);
+      color: var(--amber-light);
+      border: 1px solid rgba(217, 119, 6, 0.25);
+    }
+
+    .b-unofficial {
+      background: rgba(29, 78, 216, 0.10);
+      color: var(--blue-light);
+      border: 1px solid rgba(37, 99, 235, 0.25);
+    }
+
+    .b-blacklisted {
+      background: rgba(220, 38, 38, 0.10);
+      color: var(--error);
+      border: 1px solid rgba(220, 38, 38, 0.22);
+    }
+
+    .b-type {
+      background: rgba(109, 40, 217, 0.10);
+      color: #7c3aed;
+      border: 1px solid rgba(124, 58, 237, 0.22);
+    }
+
+    .b-role {
+      background: rgba(29, 78, 216, 0.10);
+      color: #2563eb;
+      border: 1px solid rgba(37, 99, 235, 0.25);
+    }
+
+    .b-todo {
+      background: rgba(0, 0, 0, 0.05);
+      color: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(0, 0, 0, 0.09);
+    }
+
+    .b-inprogress {
+      background: rgba(180, 83, 9, 0.10);
+      color: var(--amber-light);
+      border: 1px solid rgba(217, 119, 6, 0.22);
+    }
+
+    .b-onhold {
+      background: rgba(109, 40, 217, 0.10);
+      color: var(--purple-light);
+      border: 1px solid rgba(124, 58, 237, 0.22);
+    }
+
+    .b-completed {
+      background: rgba(21, 128, 61, 0.10);
+      color: var(--green-light);
+      border: 1px solid rgba(22, 163, 74, 0.22);
+    }
+
+    .b-cancelled {
+      background: rgba(220, 38, 38, 0.10);
+      color: var(--error);
+      border: 1px solid rgba(220, 38, 38, 0.20);
+    }
+
+    .b-review {
+      background: rgba(29, 78, 216, 0.10);
+      color: var(--blue-light);
+      border: 1px solid rgba(37, 99, 235, 0.22);
+    }
+
+    .dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .d-official {
+      background: var(--green-light);
+      box-shadow: 0 0 4px var(--green-light);
+    }
+
+    .d-trial {
+      background: var(--amber-light);
+      box-shadow: 0 0 4px var(--amber-light);
+    }
+
+    .d-unofficial {
+      background: var(--blue-light);
+      box-shadow: 0 0 4px var(--blue-light);
+    }
+
+    .d-blacklisted {
+      background: var(--error);
+      box-shadow: 0 0 4px var(--error);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 3px 10px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 9px;
+      font-weight: 600;
+      margin-right: 5px;
+      margin-bottom: 5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-radius: 5px;
+    }
+
+    .tag-attr {
+      background: rgba(109, 40, 217, 0.08);
+      color: #6d28d9;
+      border: 1px solid rgba(109, 40, 217, 0.18);
+    }
+
+    .tag-biz {
+      background: rgba(29, 78, 216, 0.08);
+      color: var(--blue-light);
+      border: 1px solid rgba(37, 99, 235, 0.18);
+    }
+
+    /* ── FORMS ── */
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: block;
+      font-family: 'Poppins', sans-serif;
+      font-size: 9px;
+      font-weight: 700;
+      color: rgba(0, 0, 0, 0.45);
+      margin-bottom: 7px;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      padding: 10px 14px;
+      font-size: 13px;
+      color: var(--on-surface);
+      font-family: 'Poppins', sans-serif;
+      outline: none;
+      transition: border-color 0.2s;
+      border-radius: 8px;
+    }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      border-color: rgba(0, 0, 0, 0.4);
+      box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.05);
+    }
+
+    .form-select option {
+      background: #fff;
+      color: #111;
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    .search-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 0, 0, 0.04);
+      border: 1px solid rgba(0, 0, 0, 0.09);
+      padding: 9px 14px;
+      border-radius: 10px;
+    }
+
+    .search-bar input {
+      background: none;
+      border: none;
+      outline: none;
+      color: var(--on-surface);
+      font-size: 11px;
+      font-family: 'Poppins', sans-serif;
+      letter-spacing: 0.04em;
+      width: 200px;
+    }
+
+    .search-bar input::placeholder {
+      color: rgba(0, 0, 0, 0.28);
+    }
+
+    .filter-select {
+      background: rgba(0, 0, 0, 0.04);
+      border: 1px solid rgba(0, 0, 0, 0.09);
+      padding: 9px 14px;
+      font-size: 10px;
+      font-family: 'Poppins', sans-serif;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(0, 0, 0, 0.55);
+      outline: none;
+      cursor: pointer;
+      border-radius: 10px;
+    }
+
+    .filter-select:focus {
+      border-color: rgba(0, 0, 0, 0.3);
+    }
+
+    .filter-select option {
+      background: #fff;
+    }
+
+    /* ── PANELS ── */
+    .panel-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+    }
+
+    .panel {
+      position: fixed;
+      top: 72px;
+      right: 24px;
+      width: 380px;
+      max-height: calc(100vh - 96px);
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.10);
+      overflow-y: auto;
+      z-index: 600;
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.14);
+      border-radius: 16px;
+      animation: panelIn 0.18s ease;
+    }
+
+    .panel::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.15) 40%, transparent);
+      border-radius: 16px 16px 0 0;
+    }
+
+    @keyframes panelIn {
+      from {
+        opacity: 0;
+        transform: translateY(-8px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    .panel-header {
+      padding: 20px 20px 14px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .panel-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .panel-close {
+      background: rgba(0, 0, 0, 0.05);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      cursor: pointer;
+      color: var(--text-muted);
+      font-size: 16px;
+      line-height: 1;
+      transition: color 0.15s;
+      border-radius: 6px;
+      padding: 2px 6px;
+    }
+
+    .panel-close:hover {
+      color: var(--error);
+    }
+
+    .notif-item {
+      display: flex;
+      gap: 14px;
+      padding: 16px 20px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .notif-item:hover {
+      background: rgba(0, 0, 0, 0.02);
+    }
+
+    .notif-item.unread {
+      background: rgba(0, 0, 0, 0.02);
+    }
+
+    .notif-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      background: rgba(0, 0, 0, 0.05);
+    }
+
+    .notif-body {
+      flex: 1;
+    }
+
+    .notif-msg {
+      font-size: 12px;
+      color: rgba(0, 0, 0, 0.72);
+      line-height: 1.5;
+      margin-bottom: 4px;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .notif-time {
+      font-size: 10px;
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .notif-unread-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--primary);
+      margin-top: 4px;
+      flex-shrink: 0;
+    }
+
+    .settings-section {
+      padding: 20px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    .settings-section-title {
+      font-size: 9px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(0, 0, 0, 0.38);
+      margin-bottom: 14px;
+    }
+
+    .settings-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .settings-row:last-child {
+      border-bottom: none;
+    }
+
+    .settings-row-label {
+      font-size: 12px;
+      color: rgba(0, 0, 0, 0.7);
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .settings-row-sub {
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .toggle {
+      position: relative;
+      width: 36px;
+      height: 20px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .toggle input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+      position: absolute;
+    }
+
+    .toggle-track {
+      position: absolute;
+      inset: 0;
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.18);
+      transition: background 0.2s;
+    }
+
+    .toggle input:checked+.toggle-track {
+      background: rgba(0, 0, 0, 0.55);
+    }
+
+    .toggle-thumb {
+      position: absolute;
+      left: 3px;
+      top: 3px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #fff;
+      transition: transform 0.2s;
+      pointer-events: none;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .toggle input:checked~.toggle-thumb {
+      transform: translateX(16px);
+    }
+
+    .type-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(0, 0, 0, 0.06);
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      color: #1a1a1a;
+      padding: 4px 10px;
+      margin: 3px;
+      font-size: 10px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.15s;
+      border-radius: 6px;
+    }
+
+    .type-chip:hover {
+      background: rgba(0, 0, 0, 0.10);
+    }
+
+    .type-chip-del {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: rgba(220, 38, 38, 0.6);
+      font-size: 12px;
+      line-height: 1;
+      padding: 0;
+      transition: color 0.15s;
+    }
+
+    .type-chip-del:hover {
+      color: var(--error);
+    }
+
+    /* ── MODAL ── */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal {
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.10);
+      padding: 32px;
+      width: 500px;
+      max-width: 96vw;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+      border-radius: 18px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.18);
+    }
+
+    .modal::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.15) 40%, transparent);
+      border-radius: 18px 18px 0 0;
+    }
+
+    .modal-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      color: var(--primary);
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      margin-top: 24px;
+    }
+
+    /* ── TABS ── */
+    .tabs {
+      display: flex;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      margin-bottom: 24px;
+    }
+
+    .tab {
+      padding: 10px 20px;
+      font-size: 9px;
+      font-weight: 700;
+      font-family: 'Poppins', sans-serif;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: rgba(0, 0, 0, 0.35);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+    }
+
+    .tab:hover {
+      color: var(--on-surface);
+    }
+
+    .tab.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    /* ── CARDS ── */
+    .card {
+      background: #ffffff;
+      padding: 26px;
+      margin-bottom: 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .card-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      color: rgba(0, 0, 0, 0.38);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .card.dark-card {
+      background: #2a2a2a;
+      border-color: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    }
+
+    .card.dark-card .card-title {
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .note-card {
+      background: #f9f9f9;
+      border: 1px solid rgba(0, 0, 0, 0.07);
+      padding: 16px;
+      margin-bottom: 10px;
+      border-radius: 10px;
+    }
+
+    .note-meta {
+      font-size: 10px;
+      color: var(--text-muted);
+      display: flex;
+      gap: 14px;
+      margin-top: 8px;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .storyline-card {
+      background: #f9f9f9;
+      border: 1px solid rgba(0, 0, 0, 0.07);
+      border-left: 2px solid rgba(0, 0, 0, 0.25);
+      padding: 18px;
+      margin-bottom: 12px;
+      border-radius: 0 10px 10px 0;
+    }
+
+    .member-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 16px;
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.07);
+      margin-bottom: 6px;
+      border-radius: 10px;
+    }
+
+    .member-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .member-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: #ebebeb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Poppins', sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-secondary);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    /* ── GROUP GRID ── */
+    .groups-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    .group-card {
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      padding: 28px;
+      cursor: pointer;
+      border-radius: 16px;
+      transition: all 0.25s;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .group-card:hover {
+      border-color: rgba(0, 0, 0, 0.18);
+      background: #fafafa;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 32px rgba(0, 0, 0, 0.10);
+    }
+
+    .group-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      opacity: 0;
+      transition: opacity 0.2s;
+      border-radius: 16px 16px 0 0;
+    }
+
+    .group-card:hover::after {
+      opacity: 1;
+      background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.25), transparent);
+    }
+
+    .group-card-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .group-card-logo {
+      width: 52px;
+      height: 52px;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Poppins', sans-serif;
+      font-size: 18px;
+      font-weight: 800;
+      color: #1a1a1a;
+      background: #f0f0f0;
+      overflow: hidden;
+      flex-shrink: 0;
+      border-radius: 12px;
+    }
+
+    .group-card-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .group-card-name {
+      font-family: 'Poppins', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--primary);
+    }
+
+    .group-card-meta {
+      font-size: 10px;
+      color: var(--text-muted);
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .group-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    /* ── TASK CARDS ── */
+    .task-card {
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      padding: 26px;
+      margin-bottom: 14px;
+      transition: all 0.25s;
+      position: relative;
+      overflow: hidden;
+      border-radius: 14px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .task-card:hover {
+      border-color: rgba(0, 0, 0, 0.15);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.09);
+    }
+
+    .task-card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .task-card-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--primary);
+    }
+
+    .task-card-desc {
+      font-size: 12.5px;
+      color: rgba(0, 0, 0, 0.5);
+      line-height: 1.65;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .task-meta-row {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      align-items: center;
+      padding-top: 14px;
+      border-top: 1px solid rgba(0, 0, 0, 0.06);
+      margin-top: 14px;
+    }
+
+    .task-meta-label {
+      font-size: 9px;
+      color: var(--text-muted);
+      letter-spacing: 0.14em;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+
+    .task-meta-value {
+      font-size: 12px;
+      color: rgba(0, 0, 0, 0.65);
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .task-target-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(0, 0, 0, 0.04);
+      border: 1px solid rgba(0, 0, 0, 0.09);
+      padding: 3px 10px 3px 6px;
+      font-size: 11px;
+      color: rgba(0, 0, 0, 0.55);
+      font-family: 'Poppins', sans-serif;
+      margin-right: 6px;
+      margin-bottom: 4px;
+      border-radius: 6px;
+    }
+
+    .task-target-chip-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.35);
+    }
+
+    .task-update-row {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 8px;
+      font-size: 12px;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* ── MULTI-SELECT ── */
+    .group-checkbox-list {
+      max-height: 180px;
+      overflow-y: auto;
+      border: 1px solid rgba(0, 0, 0, 0.10);
+      background: #fafafa;
+      border-radius: 10px;
+    }
+
+    .group-checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 14px;
+      cursor: pointer;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      transition: background 0.12s;
+    }
+
+    .group-checkbox-item:last-child {
+      border-bottom: none;
+    }
+
+    .group-checkbox-item:hover {
+      background: rgba(0, 0, 0, 0.03);
+    }
+
+    .group-checkbox-item input[type="checkbox"] {
+      accent-color: #1a1a1a;
+      width: 14px;
+      height: 14px;
+      cursor: pointer;
+    }
+
+    .group-checkbox-item-label {
+      font-size: 12px;
+      color: rgba(0, 0, 0, 0.7);
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .group-checkbox-item-badge {
+      margin-left: auto;
+    }
+
+    /* ── TOAST ── */
+    .toast-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 9000;
+    }
+
+    .toast {
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.10);
+      padding: 13px 18px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+      font-size: 12px;
+      font-family: 'Poppins', sans-serif;
+      animation: slideIn 0.22s ease;
+      max-width: 300px;
+    }
+
+    .toast-success {
+      border-left: 2px solid var(--green-light);
+    }
+
+    .toast-error {
+      border-left: 2px solid var(--error);
+    }
+
+    .toast-info {
+      border-left: 2px solid rgba(0, 0, 0, 0.4);
+    }
+
+    @keyframes slideIn {
+      from {
+        transform: translateX(110%);
+        opacity: 0
+      }
+
+      to {
+        transform: translateX(0);
+        opacity: 1
+      }
+    }
+
+    /* ── LOGIN ── */
+    .login-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f5f5f5;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .login-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(0, 0, 0, 0.04) 0%, transparent 60%);
+    }
+
+    .login-card {
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.10);
+      padding: 52px 48px;
+      width: 420px;
+      position: relative;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.10);
+      border-radius: 20px;
+    }
+
+    .login-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.15) 40%, transparent);
+      border-radius: 20px 20px 0 0;
+    }
+
+    .login-logo-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--primary);
+      text-transform: uppercase;
+      text-align: center;
+      margin-bottom: 4px;
+    }
+
+    .login-logo-sub {
+      font-size: 9px;
+      color: rgba(0, 0, 0, 0.35);
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      text-align: center;
+      margin-bottom: 36px;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* ── INFO ROWS ── */
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+      font-size: 12.5px;
+    }
+
+    .info-row:last-child {
+      border-bottom: none;
+    }
+
+    .info-label {
+      color: var(--text-muted);
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .info-value {
+      color: var(--on-surface);
+      text-align: right;
+      max-width: 55%;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .divider {
+      height: 1px;
+      background: rgba(0, 0, 0, 0.06);
+      margin: 14px 0;
+    }
+
+    .spinner {
+      width: 22px;
+      height: 22px;
+      border: 2px solid rgba(0, 0, 0, 0.08);
+      border-top-color: rgba(0, 0, 0, 0.6);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg)
+      }
+    }
+
+    .firebase-loading {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 18px;
+      background: #f5f5f5;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 52px 20px;
+      color: var(--text-muted);
+    }
+
+    .empty-state .glyph {
+      font-size: 32px;
+      margin-bottom: 12px;
+      opacity: 0.25;
+    }
+
+    .empty-state p {
+      font-size: 11px;
+      font-family: 'Poppins', sans-serif;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .error-banner {
+      background: rgba(220, 38, 38, 0.07);
+      border: 1px solid rgba(220, 38, 38, 0.18);
+      border-left: 2px solid var(--error);
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      font-size: 12px;
+      color: var(--error);
+      font-family: 'Poppins', sans-serif;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .group-logo {
+      width: 42px;
+      height: 42px;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      font-weight: 800;
+      color: #1a1a1a;
+      background: #ebebeb;
+      overflow: hidden;
+      flex-shrink: 0;
+      border-radius: 10px;
+    }
+
+    .group-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .detail-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 24px;
+      padding: 28px;
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      margin-bottom: 24px;
+      border-radius: 16px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .detail-logo {
+      width: 80px;
+      height: 80px;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Poppins', sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      color: #1a1a1a;
+      background: #f0f0f0;
+      flex-shrink: 0;
+      overflow: hidden;
+      border-radius: 14px;
+    }
+
+    .detail-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: rgba(0, 0, 0, 0.4);
+      font-size: 10px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      margin-bottom: 20px;
+      transition: color 0.2s;
+    }
+
+    .back-btn:hover {
+      color: var(--primary);
+    }
+
+    /* ── COMBOBOX ── */
+    .combobox-wrap {
+      position: relative;
+    }
+
+    .combobox-input {
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      padding: 10px 36px 10px 14px;
+      font-size: 13px;
+      color: var(--on-surface);
+      font-family: 'Poppins', sans-serif;
+      outline: none;
+      transition: border-color 0.2s;
+      border-radius: 8px;
+    }
+
+    .combobox-input:focus {
+      border-color: rgba(0, 0, 0, 0.4);
+      box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.05);
+    }
+
+    .combobox-arrow {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+      font-size: 14px;
+    }
+
+    .combobox-dropdown {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.10);
+      z-index: 200;
+      max-height: 200px;
+      overflow-y: auto;
+      border-radius: 10px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    }
+
+    .combobox-option {
+      padding: 9px 14px;
+      font-size: 12px;
+      color: rgba(0, 0, 0, 0.7);
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+      transition: background 0.12s;
+    }
+
+    .combobox-option:hover {
+      background: rgba(0, 0, 0, 0.04);
+      color: var(--primary);
+    }
+
+    .combobox-option-create {
+      padding: 9px 14px;
+      font-size: 11px;
+      color: var(--primary);
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-top: 1px solid rgba(0, 0, 0, 0.07);
+    }
+
+    .combobox-option-create:hover {
+      background: rgba(0, 0, 0, 0.04);
+    }
+
+    @media (max-width: 1024px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .grid-2,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .bento-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="root"></div>
+
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+    import {
+      getFirestore, collection, doc, getDoc, getDocs,
+      setDoc, addDoc, updateDoc, deleteDoc, onSnapshot,
+      serverTimestamp, query, orderBy, arrayUnion, arrayRemove, Timestamp
+    } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyDD4OyN07Lq2rGDzpMpF-3wbbVVBxJdybI",
+      authDomain: "hightable-management-system.firebaseapp.com",
+      projectId: "hightable-management-system",
+      storageBucket: "hightable-management-system.firebasestorage.app",
+      messagingSenderId: "198311321511",
+      appId: "1:198311321511:web:8b8d9b37b596c0a6402082"
+    };
+
+    const app = initializeApp(FIREBASE_CONFIG);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    window.__fb = {
+      auth, db,
+      signInWithEmailAndPassword, signOut, onAuthStateChanged,
+      collection, doc, getDoc, getDocs, setDoc, addDoc, updateDoc,
+      deleteDoc, onSnapshot, serverTimestamp, query, orderBy,
+      arrayUnion, arrayRemove, Timestamp
+    };
+    window.__fbReady = true;
+    window.dispatchEvent(new Event('firebase-ready'));
+  </script>
+
+  <script type="text/babel">
+    /* ═══ UTILS ═══ */
+    const formatDate = (v) => {
+      if (!v) return '—';
+      const d = v?.toDate ? v.toDate() : new Date(v);
+      return d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+    };
+    const getInitials = (n) => n ? n.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase() : '?';
+    const getStatusBadge = (s) => ({ Official: 'b-official', Trial: 'b-trial', Unofficial: 'b-unofficial', Blacklisted: 'b-blacklisted' }[s] || 'b-unofficial');
+    const getDotClass = (s) => ({ Official: 'd-official', Trial: 'd-trial', Unofficial: 'd-unofficial', Blacklisted: 'd-blacklisted' }[s] || 'd-unofficial');
+    const uid = () => Math.random().toString(36).slice(2, 10);
+    const now = () => new Date().toISOString();
+
+    const DEFAULT_TYPES = ['Gang', 'MC', 'Family', 'Crew', 'Cartel', 'Syndicate'];
+    const DEFAULT_ROLES = ['Leader', 'Co-Leader', 'Core', 'Member'];
+
+    const TASK_STATUSES = [
+      { value: 'todo', label: 'To Do', badge: 'b-todo' },
+      { value: 'in_progress', label: 'In Progress', badge: 'b-inprogress' },
+      { value: 'on_hold', label: 'On Hold', badge: 'b-onhold' },
+      { value: 'review', label: 'In Review', badge: 'b-review' },
+      { value: 'completed', label: 'Completed', badge: 'b-completed' },
+      { value: 'cancelled', label: 'Cancelled', badge: 'b-cancelled' },
+    ];
+    const getTaskStatusInfo = (v) => TASK_STATUSES.find(s => s.value === v) || TASK_STATUSES[0];
+
+    /* ═══ SETTINGS CONTEXT ═══ */
+    const SettingsCtx = React.createContext(null);
+    const SettingsProvider = ({ children }) => {
+      const [groupTypes, setGroupTypes] = React.useState(() => {
+        try { return JSON.parse(localStorage.getItem('ht_groupTypes') || 'null') || DEFAULT_TYPES; } catch { return DEFAULT_TYPES; }
+      });
+      const [memberRoles, setMemberRoles] = React.useState(() => {
+        try { return JSON.parse(localStorage.getItem('ht_memberRoles') || 'null') || DEFAULT_ROLES; } catch { return DEFAULT_ROLES; }
+      });
+      const saveGroupTypes = (types) => { setGroupTypes(types); localStorage.setItem('ht_groupTypes', JSON.stringify(types)); };
+      const saveMemberRoles = (roles) => { setMemberRoles(roles); localStorage.setItem('ht_memberRoles', JSON.stringify(roles)); };
+      return (
+        <SettingsCtx.Provider value={{ groupTypes, memberRoles, saveGroupTypes, saveMemberRoles }}>
+          {children}
+        </SettingsCtx.Provider>
+      );
+    };
+    const useSettings = () => React.useContext(SettingsCtx);
+
+    /* ═══ CONFIRM ═══ */
+    const ConfirmCtx = React.createContext(null);
+    const ConfirmProvider = ({ children }) => {
+      const [state, setState] = React.useState({ open: false, msg: '', onConfirm: null });
+      const confirmAction = React.useCallback((msg, onConfirm) => setState({ open: true, msg, onConfirm }), []);
+      return (
+        <ConfirmCtx.Provider value={confirmAction}>
+          {children}
+          {state.open && (
+            <div className="modal-backdrop" style={{ zIndex: 9999 }}>
+              <div className="modal" style={{ maxWidth: 360, textAlign: 'center', padding: '32px 24px' }}>
+                <div style={{ fontSize: 40, marginBottom: 16 }}>⚠️</div>
+                <h3 style={{ fontFamily: 'Poppins,sans-serif', fontSize: 18, fontWeight: 700, color: 'var(--on-surface)', marginBottom: 12 }}>Konfirmasi</h3>
+                <p style={{ fontSize: 13, color: 'var(--text-secondary)', marginBottom: 24, lineHeight: 1.6 }}>{state.msg}</p>
+                <div style={{ display: 'flex', gap: 12, justifyContent: 'center' }}>
+                  <button className="btn btn-ghost" onClick={() => setState({ open: false, msg: '', onConfirm: null })} style={{ flex: 1 }}>Batal</button>
+                  <button className="btn btn-danger" onClick={() => { if(state.onConfirm) state.onConfirm(); setState({ open: false, msg: '', onConfirm: null }); }} style={{ flex: 1 }}>Ya, Lanjutkan</button>
+                </div>
+              </div>
+            </div>
+          )}
+        </ConfirmCtx.Provider>
+      );
+    };
+    const useConfirm = () => React.useContext(ConfirmCtx);
+
+    /* ═══ TOAST ═══ */
+    const ToastCtx = React.createContext(null);
+    const ToastProvider = ({ children }) => {
+      const [toasts, setToasts] = React.useState([]);
+      const add = React.useCallback((msg, type = 'info') => {
+        const id = uid();
+        setToasts(p => [...p, { id, msg, type }]);
+        setTimeout(() => setToasts(p => p.filter(t => t.id !== id)), 3500);
+      }, []);
+      return (
+        <ToastCtx.Provider value={add}>
+          {children}
+          <div className="toast-container">
+            {toasts.map(t => (
+              <div key={t.id} className={`toast toast-${t.type}`}>
+                <span style={{ color: t.type === 'success' ? 'var(--green-light)' : t.type === 'error' ? 'var(--error)' : 'var(--primary)', fontSize: 16, fontWeight: 'bold' }}>
+                  {t.type === 'success' ? '✓' : t.type === 'error' ? '✕' : '◈'}
+                </span>
+                {t.msg}
+              </div>
+            ))}
+          </div>
+        </ToastCtx.Provider>
+      );
+    };
+    const useToast = () => React.useContext(ToastCtx);
+
+    /* ═══ AUTH ═══ */
+    const AuthCtx = React.createContext(null);
+    const AuthProvider = ({ children }) => {
+      const [user, setUser] = React.useState(null);
+      const [loading, setLoading] = React.useState(true);
+      React.useEffect(() => {
+        const setup = () => {
+          const unsub = window.__fb.onAuthStateChanged(window.__fb.auth, (u) => {
+            setUser(u ? { uid: u.uid, email: u.email, displayName: u.displayName || u.email.split('@')[0] } : null);
+            setLoading(false);
+          });
+          return unsub;
+        };
+        if (window.__fbReady) { const u = setup(); return () => u && u(); }
+        const h = () => { const u = setup(); window.removeEventListener('firebase-ready', h); return () => u && u(); };
+        window.addEventListener('firebase-ready', h);
+        return () => window.removeEventListener('firebase-ready', h);
+      }, []);
+      const login = (e, p) => window.__fb.signInWithEmailAndPassword(window.__fb.auth, e, p);
+      const logout = () => window.__fb.signOut(window.__fb.auth);
+      return <AuthCtx.Provider value={{ user, loading, login, logout }}>{children}</AuthCtx.Provider>;
+    };
+    const useAuth = () => React.useContext(AuthCtx);
+
+    /* ═══ DATA ═══ */
+    const DataCtx = React.createContext(null);
+    const DataProvider = ({ children }) => {
+      const [groups, setGroups] = React.useState([]);
+      const [tasks, setTasks] = React.useState([]);
+      const [logs, setLogs] = React.useState([]);
+      const [loadingData, setLoadingData] = React.useState(true);
+      const toast = useToast();
+      const { user } = useAuth();
+      const db = window.__fb?.db;
+      const { collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot, serverTimestamp, query, orderBy } = window.__fb || {};
+
+      React.useEffect(() => {
+        if (!db || !user) { setLoadingData(false); return; }
+        const unsubGroups = onSnapshot(
+          query(collection(db, 'groups'), orderBy('createdAt', 'desc')),
+          (snap) => { setGroups(snap.docs.map(d => ({ id: d.id, ...d.data() }))); setLoadingData(false); },
+          (err) => { console.error(err); setLoadingData(false); }
+        );
+        const unsubTasks = onSnapshot(
+          query(collection(db, 'tasks'), orderBy('createdAt', 'desc')),
+          (snap) => { setTasks(snap.docs.map(d => ({ id: d.id, ...d.data() }))); },
+          (err) => console.error(err)
+        );
+        const unsubLogs = onSnapshot(
+          query(collection(db, 'logs'), orderBy('createdAt', 'desc')),
+          (snap) => { setLogs(snap.docs.map(d => ({ id: d.id, ...d.data() }))); },
+          (err) => console.error(err)
+        );
+        return () => { unsubGroups(); unsubTasks(); unsubLogs(); };
+      }, [db, user]);
+
+      const addLog = async (type, msg, detail = null, icon = '◈', groupId = null) => {
+        try {
+          await addDoc(collection(db, 'logs'), { type, msg, detail, icon, groupId, createdAt: serverTimestamp() });
+        } catch (e) { console.error(e); }
+      };
+
+      const clearAllLogs = async () => {
+        try {
+          await Promise.all(logs.map(l => deleteDoc(doc(db, 'logs', l.id))));
+          toast('Semua log berhasil dihapus', 'success');
+        } catch (e) {
+          toast('Gagal menghapus log', 'error');
+        }
+      };
+
+      const addGroup = async (data) => {
+        try {
+          await addDoc(collection(db, 'groups'), { ...data, members: [], notes: [], storylines: [], blacklistReason: null, blacklistHistory: [], createdAt: serverTimestamp(), createdBy: user?.email || 'admin' });
+          toast('Group created', 'success');
+        } catch (e) { toast('Failed: ' + e.message, 'error'); }
+      };
+      const updateGroup = async (id, data) => {
+        try { await updateDoc(doc(db, 'groups', id), { ...data, updatedAt: serverTimestamp() }); toast('Group updated', 'success'); }
+        catch (e) { toast('Failed: ' + e.message, 'error'); }
+      };
+      const deleteGroup = async (id) => {
+        try { await deleteDoc(doc(db, 'groups', id)); toast('Group deleted', 'success'); }
+        catch (e) { toast('Failed: ' + e.message, 'error'); }
+      };
+      const changeStatus = async (id, status, reason = null) => {
+        try {
+          const updates = { status, updatedAt: serverTimestamp() };
+          if (status === 'Blacklisted' && reason) {
+            const g = groups.find(x => x.id === id);
+            updates.blacklistReason = reason;
+            updates.blacklistHistory = [{ reason, date: now(), by: user?.email || 'admin' }, ...((g?.blacklistHistory) || [])];
+          }
+          await updateDoc(doc(db, 'groups', id), updates);
+          const gName = groups.find(x => x.id === id)?.name || 'Group';
+          addLog('status', `Status ${gName} berubah menjadi ${status}`, reason || '', '🔄', id);
+          toast('Status changed to ' + status, 'success');
+        } catch (e) { toast('Failed: ' + e.message, 'error'); }
+      };
+      const addMember = async (gid, m) => {
+        try {
+          const g = groups.find(x => x.id === gid);
+          await updateDoc(doc(db, 'groups', gid), { members: [...(g?.members || []), { ...m, id: uid(), joinedAt: now() }], updatedAt: serverTimestamp() });
+          toast('Member added', 'success');
+        } catch (e) { toast('Failed: ' + e.message, 'error'); }
+      };
+      const updateMember = async (gid, mid, data) => {
+        try {
+          const g = groups.find(x => x.id === gid);
+          await updateDoc(doc(db, 'groups', gid), { members: (g?.members || []).map(m => m.id === mid ? { ...m, ...data } : m), updatedAt: serverTimestamp() });
+          toast('Member updated', 'success');
+        } catch (e) { toast('Failed: ' + e.message, 'error'); }
+      };
+      const removeMember = async (gid, mid) => {
+        try {
+          const g = groups.find(x => x.id === gid);
+          await updateDoc(doc(db, 'groups', gid), { members: (g?.members || []).filter(m => m.id !== mid), updatedAt: serverTimestamp() });
+          toast('Member removed', 'success');
+        } catch (e) { toast('Failed: ' + e.message, 'error'); }
+      };
+      const updateMemberRole = async (gid, mid, role) => {
+        try {
+          const g = groups.find(x => x.id === gid);
+          await updateDoc(doc(db, 'groups', gid), { members: (g?.members || []).map(m => m.id === mid ? { ...m, role } : m), updatedAt: serverTimestamp() });
+          toast('Role updated', 'success');
+        } catch (e) { toast('Failed: ' + e.message, 'error'); }
+      };
+      const addNote = async (gid, note) => {
+        try {
+          const g = groups.find(x => x.id === gid);
+          const newNote = { ...note, id: uid(), createdAt: now(), createdBy: user?.email || 'admin' };
+          await updateDoc(doc(db, 'groups', gid), { notes: [newNote, ...(g?.notes || [])], updatedAt: serverTimestamp() });
+          addLog('note', `Catatan baru ditambahkan ke ${g?.name || 'Group'}`, note.message || '', '📝', gid);
+          toast('Note added', 'success');
+        } catch (e) { toast('Failed: ' + e.message, 'error'); }
+      };
+
+      const removeNote = async (gid, noteId) => {
+        try {
+          const g = groups.find(x => x.id === gid);
+          await updateDoc(doc(db, 'groups', gid), { notes: (g?.notes || []).filter(n => n.id !== noteId), updatedAt: serverTimestamp() });
+          toast('Note removed', 'success');
+        } catch (e) { toast('Failed: ' + e.message, 'error'); }
+      };
+
+      const removeStoryline = async (gid, entryId) => {
+        try {
+          const g = groups.find(x => x.id === gid);
+          await updateDoc(doc(db, 'groups', gid), { storylines: (g?.storylines || []).filter(s => s.id !== entryId), updatedAt: serverTimestamp() });
+          toast('Storyline entry removed', 'success');
+        } catch (e) { toast('Failed: ' + e.message, 'error'); }
+      };
+      const addStoryline = async (gid, entry) => {
+        try {
+          const g = groups.find(x => x.id === gid);
+          const newEntry = { ...entry, id: uid(), date: now(), createdBy: user?.email || 'admin' };
+          await updateDoc(doc(db, 'groups', gid), { storylines: [newEntry, ...(g?.storylines || [])], updatedAt: serverTimestamp() });
+          addLog('storyline', `Storyline baru (${entry.title}) di ${g?.name || 'Group'}`, entry.content || '', '📜', gid);
+          toast('Storyline entry added', 'success');
+        } catch (e) { toast('Failed: ' + e.message, 'error'); }
+      };
+
+      const addTask = async (data) => {
+        try {
+          await addDoc(collection(db, 'tasks'), { ...data, updates: [], createdAt: serverTimestamp(), createdBy: user?.email || 'admin' });
+          addLog('task', `Tugas baru ditambahkan: ${data.title}`, data.whatToDo || data.description || '', '📋', null);
+          toast('Task created', 'success');
+        } catch (e) { toast('Failed: ' + e.message, 'error'); }
+      };
+      const updateTask = async (id, data) => {
+        try { await updateDoc(doc(db, 'tasks', id), { ...data, updatedAt: serverTimestamp() }); toast('Task updated', 'success'); }
+        catch (e) { toast('Failed: ' + e.message, 'error'); }
+      };
+      const deleteTask = async (id) => {
+        try { await deleteDoc(doc(db, 'tasks', id)); toast('Task deleted', 'success'); }
+        catch (e) { toast('Failed: ' + e.message, 'error'); }
+      };
+      const addTaskUpdate = async (id, note, by) => {
+        try {
+          const t = tasks.find(x => x.id === id);
+          await updateDoc(doc(db, 'tasks', id), { updates: [{ id: uid(), note, date: now(), by }, ...(t?.updates || [])], updatedAt: serverTimestamp() });
+          toast('Update added', 'success');
+        } catch (e) { toast('Failed: ' + e.message, 'error'); }
+      };
+
+      return (
+        <DataCtx.Provider value={{
+          groups, tasks, logs, loadingData, addLog, clearAllLogs,
+          addGroup, updateGroup, deleteGroup, changeStatus,
+          addMember, updateMember, removeMember, updateMemberRole,
+          addNote, addStoryline, removeNote, removeStoryline,
+          addTask, updateTask, deleteTask, addTaskUpdate,
+        }}>
+          {children}
+        </DataCtx.Provider>
+      );
+    };
+    const useData = () => React.useContext(DataCtx);
+
+    /* ═══ NOTIFICATIONS CONTEXT ═══ */
+    const NotifCtx = React.createContext(null);
+    const NotifProvider = ({ children }) => {
+      const { logs = [] } = useData() || {};
+      const [lastRead, setLastRead] = React.useState(() => {
+        return parseInt(localStorage.getItem('ht_notif_last_read') || '0', 10);
+      });
+
+      const markAllRead = () => {
+        const now = Date.now();
+        setLastRead(now);
+        localStorage.setItem('ht_notif_last_read', now.toString());
+      };
+
+      const { groups } = useData() || {};
+
+      const unreadCount = logs.filter(n => {
+        const t = n.createdAt?.toMillis?.() || Date.parse(n.createdAt) || 0;
+        return t > lastRead;
+      }).length;
+
+      const notifs = logs.slice(0, 20).map(n => {
+        const t = n.createdAt?.toMillis?.() || Date.parse(n.createdAt) || 0;
+        const groupObj = n.groupId ? (groups || []).find(g => g.id === n.groupId) : null;
+        return {
+          id: n.id,
+          msg: n.msg,
+          detail: n.detail,
+          time: formatDate(n.createdAt) + (n.createdAt?.toDate ? ` at ${n.createdAt.toDate().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}` : ''),
+          read: t <= lastRead,
+          icon: n.icon || '◈',
+          logo: groupObj?.logo || (n.groupId ? null : 'https://i.ibb.co.com/v4GmRjLj/Hitam-Oranye-Lingkaran-Paguyuban-Kelas-Logo.png'),
+          raw: n
+        };
+      });
+
+      return (
+        <NotifCtx.Provider value={{ notifs, unreadCount, markAllRead }}>
+          {children}
+        </NotifCtx.Provider>
+      );
+    };
+    const useNotif = () => React.useContext(NotifCtx);
+
+    /* ═══ COMBOBOX ═══ */
+    const Combobox = ({ value, onChange, options, placeholder = 'Type or select...' }) => {
+      const [open, setOpen] = React.useState(false);
+      const [query, setQuery] = React.useState(value || '');
+      const ref = React.useRef(null);
+      React.useEffect(() => { setQuery(value || ''); }, [value]);
+      React.useEffect(() => {
+        const handler = (e) => { if (ref.current && !ref.current.contains(e.target)) setOpen(false); };
+        document.addEventListener('mousedown', handler);
+        return () => document.removeEventListener('mousedown', handler);
+      }, []);
+      const filtered = options.filter(o => o.toLowerCase().includes(query.toLowerCase()));
+      const showCreate = query.trim() && !options.some(o => o.toLowerCase() === query.trim().toLowerCase());
+      const select = (val) => { onChange(val); setQuery(val); setOpen(false); };
+      return (
+        <div className="combobox-wrap" ref={ref}>
+          <input className="combobox-input" value={query}
+            onChange={e => { setQuery(e.target.value); onChange(e.target.value); setOpen(true); }}
+            onFocus={() => setOpen(true)} placeholder={placeholder} />
+          <span className="combobox-arrow">▾</span>
+          {open && (filtered.length > 0 || showCreate) && (
+            <div className="combobox-dropdown">
+              {filtered.map(o => (
+                <div key={o} className="combobox-option" onMouseDown={() => select(o)}>{o}</div>
+              ))}
+              {showCreate && (
+                <div className="combobox-option-create" onMouseDown={() => select(query.trim())}>
+                  + Create "{query.trim()}"
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      );
+    };
+
+    /* ═══ NOTIFICATION PANEL ═══ */
+    const NotifPanel = ({ onClose, onNavigate }) => {
+      const { notifs, markAllRead, unreadCount } = useNotif();
+      const { clearAllLogs } = useData();
+      const confirmAction = useConfirm();
+      React.useEffect(() => { markAllRead(); }, [markAllRead]);
+
+      return (
+        <>
+          <div className="panel-overlay" onClick={onClose} />
+          <div className="panel">
+            <div className="panel-header">
+              <div>
+                <div className="panel-title">Notifications</div>
+                {unreadCount > 0 && <div style={{ fontSize: 10, color: 'var(--text-muted)', fontFamily: 'Poppins,sans-serif', marginTop: 2 }}>{unreadCount} unread</div>}
+              </div>
+              <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+                {unreadCount > 0 && (
+                  <button className="btn btn-ghost btn-sm" style={{ padding: '4px 10px' }} onClick={markAllRead}>Mark all read</button>
+                )}
+                <button className="btn btn-ghost btn-sm" style={{ padding: '4px 10px', color: 'var(--error)' }} onClick={() => confirmAction('Hapus seluruh notifikasi dan logs?', clearAllLogs)}>Clear All</button>
+                <button className="panel-close" onClick={onClose}>×</button>
+              </div>
+            </div>
+            {!notifs.length && (
+              <div className="empty-state" style={{ padding: 40 }}>
+                <div className="glyph">🔔</div>
+                <p>No notifications</p>
+              </div>
+            )}
+            {notifs.map(n => (
+              <div key={n.id} className={`notif-item ${n.read ? '' : 'unread'}`} style={{ cursor: 'pointer' }} onClick={() => { onClose(); onNavigate(n.raw); }}>
+                <div className="notif-icon" style={{ overflow: 'hidden' }}>
+                  {n.logo ? <img src={n.logo} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} onError={e => { e.target.style.display = 'none' }} /> : n.icon}
+                </div>
+                <div className="notif-body">
+                  <div className="notif-msg" style={{ fontWeight: 600 }}>{n.msg}</div>
+                  {n.detail && <div style={{ fontSize: 11, color: 'var(--text-secondary)', marginTop: 2, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{n.detail}</div>}
+                  <div className="notif-time" style={{ marginTop: 4 }}>{n.time}</div>
+                </div>
+                {!n.read && <div className="notif-unread-dot" />}
+              </div>
+            ))}
+          </div>
+        </>
+      );
+    };
+
+    /* ═══ SETTINGS PANEL ═══ */
+    const SettingsPanel = ({ onClose }) => {
+      const { groupTypes, memberRoles, saveGroupTypes, saveMemberRoles } = useSettings();
+      const toast = useToast();
+      const [newType, setNewType] = React.useState('');
+      const [newRole, setNewRole] = React.useState('');
+      const addType = () => {
+        const t = newType.trim();
+        if (!t || groupTypes.includes(t)) return;
+        saveGroupTypes([...groupTypes, t]);
+        setNewType('');
+        toast('Type added', 'success');
+      };
+      const removeType = (t) => { if (groupTypes.length <= 1) return; saveGroupTypes(groupTypes.filter(x => x !== t)); };
+      const addRole = () => {
+        const r = newRole.trim();
+        if (!r || memberRoles.includes(r)) return;
+        saveMemberRoles([...memberRoles, r]);
+        setNewRole('');
+        toast('Role added', 'success');
+      };
+      const removeRole = (r) => { if (memberRoles.length <= 1) return; saveMemberRoles(memberRoles.filter(x => x !== r)); };
+      return (
+        <>
+          <div className="panel-overlay" onClick={onClose} />
+          <div className="panel" style={{ width: 420 }}>
+            <div className="panel-header">
+              <div className="panel-title">System Settings</div>
+              <button className="panel-close" onClick={onClose}>×</button>
+            </div>
+            <div className="settings-section">
+              <div className="settings-section-title">Group Types</div>
+              <div style={{ marginBottom: 12 }}>
+                {groupTypes.map(t => (
+                  <span key={t} className="type-chip">
+                    {t}
+                    <button className="type-chip-del" onClick={() => removeType(t)}>×</button>
+                  </span>
+                ))}
+              </div>
+              <div style={{ display: 'flex', gap: 8 }}>
+                <input className="form-input" style={{ flex: 1, padding: '8px 12px', fontSize: 12 }} value={newType}
+                  onChange={e => setNewType(e.target.value)}
+                  onKeyDown={e => e.key === 'Enter' && addType()}
+                  placeholder="Tambah tipe baru..." />
+                <button className="btn btn-gold btn-sm" onClick={addType}>Add</button>
+              </div>
+            </div>
+            <div className="settings-section">
+              <div className="settings-section-title">Member Roles</div>
+              <div style={{ marginBottom: 12 }}>
+                {memberRoles.map(r => (
+                  <span key={r} className="type-chip" style={{ background: 'rgba(29,78,216,0.07)', borderColor: 'rgba(37,99,235,0.18)', color: 'var(--blue-light)' }}>
+                    {r}
+                    <button className="type-chip-del" onClick={() => removeRole(r)}>×</button>
+                  </span>
+                ))}
+              </div>
+              <div style={{ display: 'flex', gap: 8 }}>
+                <input className="form-input" style={{ flex: 1, padding: '8px 12px', fontSize: 12 }} value={newRole}
+                  onChange={e => setNewRole(e.target.value)}
+                  onKeyDown={e => e.key === 'Enter' && addRole()}
+                  placeholder="Tambah role baru..." />
+                <button className="btn btn-gold btn-sm" onClick={addRole}>Add</button>
+              </div>
+            </div>
+            <div className="settings-section">
+              <div className="settings-section-title">Preferences</div>
+              <div className="settings-row">
+                <div>
+                  <div className="settings-row-label">Email Notifications</div>
+                  <div className="settings-row-sub">Notifikasi via email untuk task baru</div>
+                </div>
+                <label className="toggle">
+                  <input type="checkbox" defaultChecked />
+                  <div className="toggle-track" />
+                  <div className="toggle-thumb" />
+                </label>
+              </div>
+              <div className="settings-row">
+                <div>
+                  <div className="settings-row-label">Compact Table View</div>
+                  <div className="settings-row-sub">Tampilkan lebih banyak baris per halaman</div>
+                </div>
+                <label className="toggle">
+                  <input type="checkbox" />
+                  <div className="toggle-track" />
+                  <div className="toggle-thumb" />
+                </label>
+              </div>
+            </div>
+            <div style={{ padding: '16px 20px' }}>
+              <div style={{ fontSize: 10, color: 'var(--text-muted)', fontFamily: 'JetBrains Mono,monospace', textAlign: 'center' }}>
+                HT VIKRAMA — The Head of Kraken
+              </div>
+            </div>
+          </div>
+        </>
+      );
+    };
+
+    /* ═══ LOGIN ═══ */
+    const LoginPage = () => {
+      const { login } = useAuth();
+      const toast = useToast();
+      const [email, setEmail] = React.useState('');
+      const [password, setPassword] = React.useState('');
+      const [showPass, setShowPass] = React.useState(false);
+      const [loading, setLoading] = React.useState(false);
+      const [error, setError] = React.useState('');
+      const handleLogin = async (e) => {
+        e.preventDefault(); setError('');
+        if (!email.trim() || !password.trim()) { setError('Email dan password wajib diisi.'); return; }
+        setLoading(true);
+        try {
+          await login(email.trim(), password);
+          toast('Welcome to the High Table', 'success');
+        } catch (err) {
+          const msgs = {
+            'auth/invalid-credential': 'Email atau password salah.',
+            'auth/user-not-found': 'Akun tidak ditemukan.',
+            'auth/wrong-password': 'Password salah.',
+            'auth/too-many-requests': 'Terlalu banyak percobaan.',
+            'auth/invalid-email': 'Format email tidak valid.',
+          };
+          setError(msgs[err.code] || 'Login gagal: ' + err.message);
+        }
+        setLoading(false);
+      };
+      return (
+        <div className="login-page">
+          <div className="login-bg" />
+          <div className="login-card">
+            <div className="login-logo-title">THE HIGH TABLE</div>
+            <div className="login-logo-sub">Group Management System · Sovereign Protocol</div>
+            <form onSubmit={handleLogin}>
+              <div className="form-group">
+                <label className="form-label">Email Address</label>
+                <input className="form-input" type="email" value={email} onChange={e => { setEmail(e.target.value); setError(''); }} placeholder="admin@example.com" autoComplete="email" required />
+              </div>
+              <div className="form-group">
+                <label className="form-label">Password</label>
+                <div style={{ position: 'relative' }}>
+                  <input className="form-input" type={showPass ? 'text' : 'password'} value={password} onChange={e => { setPassword(e.target.value); setError(''); }} placeholder="••••••••" style={{ paddingRight: 52 }} autoComplete="current-password" required />
+                  <button type="button" onClick={() => setShowPass(v => !v)} style={{ position: 'absolute', right: 12, top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-muted)', fontSize: 10, fontFamily: 'Poppins,sans-serif', letterSpacing: '0.1em', fontWeight: 700 }}>
+                    {showPass ? 'HIDE' : 'SHOW'}
+                  </button>
+                </div>
+              </div>
+              {error && <div className="error-banner">{error}</div>}
+              <button className="btn btn-gold" type="submit" style={{ width: '100%', justifyContent: 'center', padding: '13px', marginTop: 4, fontSize: 11 }} disabled={loading}>
+                {loading ? <div className="spinner" style={{ width: 14, height: 14 }} /> : null}
+                {loading ? 'Verifying...' : 'Enter the High Table'}
+              </button>
+            </form>
+            <p style={{ textAlign: 'center', fontSize: 10, color: 'var(--text-muted)', marginTop: 22, letterSpacing: '0.12em', fontFamily: 'Poppins,sans-serif', textTransform: 'uppercase' }}>
+              Access restricted — authorized personnel only
+            </p>
+          </div>
+        </div>
+      );
+    };
+
+    /* ═══ MODALS ═══ */
+    const GroupModal = ({ group, onClose }) => {
+      const { addGroup, updateGroup } = useData();
+      const { groupTypes } = useSettings();
+      const [form, setForm] = React.useState({
+        name: group?.name || '', type: group?.type || groupTypes[0] || 'Gang',
+        logo: group?.logo || '', description: group?.description || '',
+        status: group?.status || 'Unofficial', hood: group?.hood || '',
+        attributes: group?.attributes ? group.attributes.join(', ') : '',
+        businesses: group?.businesses ? group.businesses.join(', ') : '',
+      });
+      const [saving, setSaving] = React.useState(false);
+      const h = (k, v) => setForm(f => ({ ...f, [k]: v }));
+      const save = async () => {
+        if (!form.name.trim()) return;
+        setSaving(true);
+        const data = { ...form, attributes: form.attributes.split(',').map(s => s.trim()).filter(Boolean), businesses: form.businesses.split(',').map(s => s.trim()).filter(Boolean) };
+        if (group) await updateGroup(group.id, data); else await addGroup(data);
+        setSaving(false);
+        onClose();
+      };
+      return (
+        <div className="modal-backdrop" onClick={onClose}>
+          <div className="modal" style={{ width: 520 }} onClick={e => e.stopPropagation()}>
+            <div className="modal-title">{group ? 'Edit Group' : 'Register New Group'}</div>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14, marginBottom: 14 }}>
+              <div>
+                <label className="form-label">Group Name</label>
+                <input className="form-input" value={form.name} onChange={e => h('name', e.target.value)} placeholder="e.g. Los Santos Vagos" />
+              </div>
+              <div>
+                <label className="form-label">Type</label>
+                <Combobox value={form.type} onChange={v => h('type', v)} options={groupTypes} placeholder="Select or type type..." />
+              </div>
+            </div>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14, marginBottom: 14 }}>
+              <div>
+                <label className="form-label">Status</label>
+                <select className="form-select" value={form.status} onChange={e => h('status', e.target.value)}>
+                  <option>Unofficial</option><option>Trial</option><option>Official</option><option>Blacklisted</option>
+                </select>
+              </div>
+              <div>
+                <label className="form-label">Logo URL</label>
+                <input className="form-input" value={form.logo} onChange={e => h('logo', e.target.value)} placeholder="https://..." />
+              </div>
+            </div>
+            <div className="form-group">
+              <label className="form-label">Hood / Territory</label>
+              <input className="form-input" value={form.hood} onChange={e => h('hood', e.target.value)} placeholder="e.g. Chamberlain Hills, Strawberry" />
+            </div>
+            <div className="form-group">
+              <label className="form-label">Attributes (comma-separated)</label>
+              <input className="form-input" value={form.attributes} onChange={e => h('attributes', e.target.value)} placeholder="e.g. Territorial, Street Racing, Armed" />
+            </div>
+            <div className="form-group">
+              <label className="form-label">Businesses (comma-separated)</label>
+              <input className="form-input" value={form.businesses} onChange={e => h('businesses', e.target.value)} placeholder="e.g. Drug Distribution, Chop Shop" />
+            </div>
+            <div className="form-group">
+              <label className="form-label">Description</label>
+              <textarea className="form-textarea" value={form.description} onChange={e => h('description', e.target.value)} placeholder="Brief group description..." />
+            </div>
+            <div className="modal-actions">
+              <button className="btn btn-ghost" onClick={onClose}>Cancel</button>
+              <button className="btn btn-gold" onClick={save} disabled={saving}>
+                {saving ? <div className="spinner" style={{ width: 12, height: 12 }} /> : null}
+                {group ? 'Save Changes' : 'Create Group'}
+              </button>
+            </div>
+          </div>
+        </div>
+      );
+    };
+
+    const MemberModal = ({ groupId, member, onClose }) => {
+      const { addMember, updateMember } = useData();
+      const { memberRoles } = useSettings();
+      const [name, setName] = React.useState(member?.name || '');
+      const [role, setRole] = React.useState(member?.role || memberRoles[memberRoles.length - 1] || 'Member');
+      const [phone, setPhone] = React.useState(member?.phone || '');
+      const [saving, setSaving] = React.useState(false);
+      const save = async () => {
+        if (!name.trim()) return;
+        setSaving(true);
+        if (member) await updateMember(groupId, member.id, { name, role, phone });
+        else await addMember(groupId, { name, role, phone });
+        setSaving(false);
+        onClose();
+      };
+      return (
+        <div className="modal-backdrop" onClick={onClose}>
+          <div className="modal" style={{ width: 400 }} onClick={e => e.stopPropagation()}>
+            <div className="modal-title">{member ? 'Edit Member' : 'Add Member'}</div>
+            <div className="form-group">
+              <label className="form-label">Player Name</label>
+              <input className="form-input" value={name} onChange={e => setName(e.target.value)} placeholder="Character name" />
+            </div>
+            <div className="form-group">
+              <label className="form-label">Role</label>
+              <Combobox value={role} onChange={setRole} options={memberRoles} placeholder="Select or type role..." />
+            </div>
+            <div className="form-group">
+              <label className="form-label">Phone Number (optional)</label>
+              <input className="form-input" value={phone} onChange={e => setPhone(e.target.value)} placeholder="e.g. 0812-3456-7890" type="tel" />
+            </div>
+            <div className="modal-actions">
+              <button className="btn btn-ghost" onClick={onClose}>Cancel</button>
+              <button className="btn btn-gold" onClick={save} disabled={saving}>
+                {saving ? <div className="spinner" style={{ width: 12, height: 12 }} /> : null}
+                {member ? 'Save Changes' : 'Add Member'}
+              </button>
+            </div>
+          </div>
+        </div>
+      );
+    };
+
+    const NoteModal = ({ groupId, onClose }) => {
+      const { addNote } = useData();
+      const [message, setMessage] = React.useState('');
+      const [saving, setSaving] = React.useState(false);
+      const save = async () => {
+        if (!message.trim()) return;
+        setSaving(true);
+        await addNote(groupId, { message });
+        setSaving(false);
+        onClose();
+      };
+      return (
+        <div className="modal-backdrop" onClick={onClose}>
+          <div className="modal" style={{ width: 420 }} onClick={e => e.stopPropagation()}>
+            <div className="modal-title">Add Evaluation Note</div>
+            <div className="form-group">
+              <label className="form-label">Note</label>
+              <textarea className="form-textarea" style={{ minHeight: 120 }} value={message} onChange={e => setMessage(e.target.value)} placeholder="Write your evaluation..." />
+            </div>
+            <div className="modal-actions">
+              <button className="btn btn-ghost" onClick={onClose}>Cancel</button>
+              <button className="btn btn-gold" onClick={save} disabled={saving}>
+                {saving ? <div className="spinner" style={{ width: 12, height: 12 }} /> : null}
+                Add Note
+              </button>
+            </div>
+          </div>
+        </div>
+      );
+    };
+
+    const StorylineModal = ({ groupId, onClose }) => {
+      const { addStoryline } = useData();
+      const [form, setForm] = React.useState({ title: '', arc: '', content: '' });
+      const [saving, setSaving] = React.useState(false);
+      const h = (k, v) => setForm(f => ({ ...f, [k]: v }));
+      const save = async () => {
+        if (!form.title.trim() || !form.content.trim()) return;
+        setSaving(true);
+        await addStoryline(groupId, form);
+        setSaving(false);
+        onClose();
+      };
+      return (
+        <div className="modal-backdrop" onClick={onClose}>
+          <div className="modal" style={{ width: 480 }} onClick={e => e.stopPropagation()}>
+            <div className="modal-title">Add Storyline Entry</div>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14, marginBottom: 14 }}>
+              <div>
+                <label className="form-label">Entry Title</label>
+                <input className="form-input" value={form.title} onChange={e => h('title', e.target.value)} placeholder="e.g. The First Blood" />
+              </div>
+              <div>
+                <label className="form-label">Story Arc</label>
+                <input className="form-input" value={form.arc} onChange={e => h('arc', e.target.value)} placeholder="e.g. Territorial Conflict" />
+              </div>
+            </div>
+            <div className="form-group">
+              <label className="form-label">Narrative</label>
+              <textarea className="form-textarea" style={{ minHeight: 140 }} value={form.content} onChange={e => h('content', e.target.value)} placeholder="Describe what happened in this RP session..." />
+            </div>
+            <div className="modal-actions">
+              <button className="btn btn-ghost" onClick={onClose}>Cancel</button>
+              <button className="btn btn-gold" onClick={save} disabled={saving}>
+                {saving ? <div className="spinner" style={{ width: 12, height: 12 }} /> : null}
+                Add Entry
+              </button>
+            </div>
+          </div>
+        </div>
+      );
+    };
+
+    const BlacklistModal = ({ groupId, onClose }) => {
+      const { changeStatus } = useData();
+      const [reason, setReason] = React.useState('');
+      const [saving, setSaving] = React.useState(false);
+      const save = async () => {
+        if (!reason.trim()) return;
+        setSaving(true);
+        await changeStatus(groupId, 'Blacklisted', reason);
+        setSaving(false);
+        onClose();
+      };
+      return (
+        <div className="modal-backdrop" onClick={onClose}>
+          <div className="modal" style={{ width: 400 }} onClick={e => e.stopPropagation()}>
+            <div className="modal-title" style={{ color: 'var(--error)' }}>Blacklist Group</div>
+            <p style={{ color: 'var(--text-muted)', fontSize: 12, marginBottom: 16 }}>Tindakan ini akan menandai kelompok sebagai Blacklisted.</p>
+            <div className="form-group">
+              <label className="form-label">Reason</label>
+              <textarea className="form-textarea" value={reason} onChange={e => setReason(e.target.value)} placeholder="Alasan blacklist..." />
+            </div>
+            <div className="modal-actions">
+              <button className="btn btn-ghost" onClick={onClose}>Cancel</button>
+              <button className="btn btn-danger" onClick={save} disabled={saving}>
+                {saving ? <div className="spinner" style={{ width: 12, height: 12 }} /> : null}
+                Blacklist
+              </button>
+            </div>
+          </div>
+        </div>
+      );
+    };
+
+    /* ═══ TASK MODAL ═══ */
+    const TaskModal = ({ task, onClose }) => {
+      const { addTask, updateTask, groups } = useData();
+      const [form, setForm] = React.useState({
+        title: task?.title || '',
+        description: task?.description || '',
+        targetScope: task?.targetScope || 'hightable',
+        targetGroups: task?.targetGroups || [],
+        whatToDo: task?.whatToDo || '',
+        assignedAt: task?.assignedAt || new Date().toISOString().slice(0, 10),
+        deadline: task?.deadline || '',
+        status: task?.status || 'todo',
+        priority: task?.priority || 'normal',
+        pic: task?.pic || '',
+      });
+      const [saving, setSaving] = React.useState(false);
+      const h = (k, v) => setForm(f => ({ ...f, [k]: v }));
+
+      const toggleGroup = (gid) => {
+        setForm(f => ({
+          ...f,
+          targetGroups: f.targetGroups.includes(gid)
+            ? f.targetGroups.filter(id => id !== gid)
+            : [...f.targetGroups, gid]
+        }));
+      };
+
+      const save = async () => {
+        if (!form.title.trim()) return;
+        setSaving(true);
+        const data = { ...form };
+        if (task) await updateTask(task.id, data);
+        else await addTask(data);
+        setSaving(false);
+        onClose();
+      };
+
+      return (
+        <div className="modal-backdrop" onClick={onClose}>
+          <div className="modal" style={{ width: 580 }} onClick={e => e.stopPropagation()}>
+            <div className="modal-title">{task ? 'Edit Task' : 'New HT Board Task'}</div>
+            <div className="form-group">
+              <label className="form-label">Task Title</label>
+              <input className="form-input" value={form.title} onChange={e => h('title', e.target.value)} placeholder="Apa yang harus dilakukan?" />
+            </div>
+            <div className="form-group">
+              <label className="form-label">Detail / Instruksi</label>
+              <textarea className="form-textarea" style={{ minHeight: 100 }} value={form.whatToDo} onChange={e => h('whatToDo', e.target.value)} placeholder="Jelaskan secara detail apa yang harus dilakukan..." />
+            </div>
+            <div className="form-group">
+              <label className="form-label">Target Kelompok</label>
+              <div style={{ display: 'flex', gap: 8, marginBottom: 10 }}>
+                {[['hightable', 'High Table'], ['specific', 'Kelompok Tertentu'], ['all', 'Semua Kelompok']].map(([val, lbl]) => (
+                  <button key={val}
+                    className={`btn btn-sm ${form.targetScope === val ? 'btn-gold' : 'btn-ghost'}`}
+                    onClick={() => h('targetScope', val)}
+                    type="button">
+                    {lbl}
+                  </button>
+                ))}
+              </div>
+              {form.targetScope === 'specific' && (
+                <div>
+                  <div style={{ fontSize: 10, color: 'var(--text-muted)', fontFamily: 'Poppins,sans-serif', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 8 }}>
+                    Pilih kelompok ({form.targetGroups.length} dipilih)
+                  </div>
+                  <div className="group-checkbox-list">
+                    {groups.map(g => (
+                      <label key={g.id} className="group-checkbox-item">
+                        <input type="checkbox"
+                          checked={form.targetGroups.includes(g.id)}
+                          onChange={() => toggleGroup(g.id)} />
+                        <div className="group-logo" style={{ width: 24, height: 24, fontSize: 9, flexShrink: 0 }}>
+                          {g.logo ? <img src={g.logo} alt="" onError={e => { e.target.style.display = 'none' }} /> : getInitials(g.name)}
+                        </div>
+                        <span className="group-checkbox-item-label">{g.name}</span>
+                        <span className="group-checkbox-item-badge"><span className={`badge ${getStatusBadge(g.status)}`} style={{ fontSize: 8, padding: '2px 6px' }}>{g.status}</span></span>
+                      </label>
+                    ))}
+                    {!groups.length && <div style={{ padding: '16px', color: 'var(--text-muted)', fontSize: 12, textAlign: 'center' }}>Belum ada kelompok terdaftar</div>}
+                  </div>
+                </div>
+              )}
+            </div>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14, marginBottom: 14 }}>
+              <div>
+                <label className="form-label">Tanggal Pemberian Task</label>
+                <input className="form-input" type="date" value={form.assignedAt} onChange={e => h('assignedAt', e.target.value)} />
+              </div>
+              <div>
+                <label className="form-label">Deadline</label>
+                <input className="form-input" type="date" value={form.deadline} onChange={e => h('deadline', e.target.value)} />
+              </div>
+            </div>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 14, marginBottom: 14 }}>
+              <div>
+                <label className="form-label">Status</label>
+                <select className="form-select" value={form.status} onChange={e => h('status', e.target.value)}>
+                  {TASK_STATUSES.map(s => (
+                    <option key={s.value} value={s.value}>{s.label}</option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label className="form-label">Priority</label>
+                <select className="form-select" value={form.priority} onChange={e => h('priority', e.target.value)}>
+                  <option value="low">Low</option>
+                  <option value="normal">Normal</option>
+                  <option value="high">High</option>
+                  <option value="critical">Critical</option>
+                </select>
+              </div>
+              <div>
+                <label className="form-label">PIC</label>
+                <input className="form-input" value={form.pic} onChange={e => h('pic', e.target.value)} placeholder="Penanggung jawab..." />
+              </div>
+            </div>
+            <div className="form-group">
+              <label className="form-label">Description (optional)</label>
+              <textarea className="form-textarea" value={form.description} onChange={e => h('description', e.target.value)} placeholder="Catatan tambahan..." />
+            </div>
+            <div className="modal-actions">
+              <button className="btn btn-ghost" onClick={onClose}>Cancel</button>
+              <button className="btn btn-gold" onClick={save} disabled={saving}>
+                {saving ? <div className="spinner" style={{ width: 12, height: 12 }} /> : null}
+                {task ? 'Save Changes' : 'Create Task'}
+              </button>
+            </div>
+          </div>
+        </div>
+      );
+    };
+
+    const TaskUpdateModal = ({ taskId, onClose }) => {
+      const { addTaskUpdate } = useData();
+      const { user } = useAuth();
+      const [note, setNote] = React.useState('');
+      const [saving, setSaving] = React.useState(false);
+      const save = async () => {
+        if (!note.trim()) return;
+        setSaving(true);
+        await addTaskUpdate(taskId, note, user?.displayName || user?.email || 'Admin');
+        setSaving(false);
+        onClose();
+      };
+      return (
+        <div className="modal-backdrop" onClick={onClose}>
+          <div className="modal" style={{ width: 400 }} onClick={e => e.stopPropagation()}>
+            <div className="modal-title">Add Progress Update</div>
+            <div className="form-group">
+              <label className="form-label">Update Note</label>
+              <textarea className="form-textarea" style={{ minHeight: 100 }} value={note} onChange={e => setNote(e.target.value)} placeholder="Progress terbaru?" />
+            </div>
+            <div className="modal-actions">
+              <button className="btn btn-ghost" onClick={onClose}>Cancel</button>
+              <button className="btn btn-gold" onClick={save} disabled={saving}>
+                {saving ? <div className="spinner" style={{ width: 12, height: 12 }} /> : null}
+                Add Update
+              </button>
+            </div>
+          </div>
+        </div>
+      );
+    };
+
+    /* ═══ GROUP DETAIL ═══ */
+    const GroupDetail = ({ groupId, onBack }) => {
+      const { groups, changeStatus, removeMember, updateMemberRole, removeNote, removeStoryline } = useData();
+      const { memberRoles } = useSettings();
+      const confirmAction = useConfirm();
+      const [tab, setTab] = React.useState('overview');
+      const [showMember, setShowMember] = React.useState(false);
+      const [editMember, setEditMember] = React.useState(null);
+      const [showNote, setShowNote] = React.useState(false);
+      const [showStoryline, setShowStoryline] = React.useState(false);
+      const [showBlacklist, setShowBlacklist] = React.useState(false);
+      const [showEdit, setShowEdit] = React.useState(false);
+
+      const group = groups.find(g => g.id === groupId);
+      if (!group) return <div className="content-area" style={{ color: 'var(--text-muted)' }}>Group not found.</div>;
+
+      const rolePri = {};
+      memberRoles.forEach((r, i) => { rolePri[r] = i; });
+      const sortedMembers = [...(group.members || [])].sort((a, b) => (rolePri[a.role] ?? 99) - (rolePri[b.role] ?? 99));
+
+      return (
+        <div className="content-area">
+          <div className="back-btn" onClick={onBack}>← Back to Groups</div>
+          <div className="detail-header">
+            <div className="detail-logo">
+              {group.logo ? <img src={group.logo} alt="" onError={e => { e.target.style.display = 'none' }} /> : getInitials(group.name)}
+            </div>
+            <div style={{ flex: 1 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8, flexWrap: 'wrap' }}>
+                <h1 style={{ fontFamily: 'Poppins,sans-serif', fontSize: 22, fontWeight: 800, letterSpacing: '0.04em', color: 'var(--primary)' }}>{group.name}</h1>
+                <span className="badge b-type">{group.type}</span>
+                <span className={`badge ${getStatusBadge(group.status)}`}><span className={`dot ${getDotClass(group.status)}`} />{group.status}</span>
+              </div>
+              {group.hood && <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 6 }}>📍 {group.hood}</div>}
+              <p style={{ color: 'var(--text-muted)', fontSize: 12.5, maxWidth: 480, lineHeight: 1.6 }}>{group.description || 'No description.'}</p>
+              <div style={{ marginTop: 8, display: 'flex', gap: 18, flexWrap: 'wrap' }}>
+                <span style={{ fontSize: 12, color: 'var(--text-muted)' }}><span style={{ color: 'var(--primary)', fontWeight: 700 }}>{(group.members || []).length}</span> Members</span>
+                <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>Founded <span style={{ color: 'var(--on-surface)' }}>{formatDate(group.createdAt)}</span></span>
+              </div>
+            </div>
+            <div style={{ display: 'flex', gap: 8, flexShrink: 0, flexDirection: 'column', alignItems: 'flex-end' }}>
+              <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', justifyContent: 'flex-end' }}>
+                {['Unofficial', 'Trial', 'Official'].map(s => (
+                  <button key={s} className="btn btn-sm"
+                    style={{ background: group.status === s ? 'linear-gradient(135deg,#1a1a1a,#404040)' : 'transparent', color: group.status === s ? '#ffffff' : 'rgba(0,0,0,0.45)', border: group.status === s ? 'none' : '1px solid rgba(0,0,0,0.12)' }}
+                    onClick={e => { e.stopPropagation(); changeStatus(group.id, s); }}>
+                    {s}
+                  </button>
+                ))}
+              </div>
+              <div style={{ display: 'flex', gap: 6 }}>
+                {group.status !== 'Blacklisted' && <button className="btn btn-danger btn-sm" onClick={() => setShowBlacklist(true)}>Blacklist</button>}
+                <button className="btn btn-ghost btn-sm" onClick={() => setShowEdit(true)}>Edit</button>
+              </div>
+            </div>
+          </div>
+
+          <div className="tabs">
+            {['overview', 'members', 'notes', 'storyline'].map(t => (
+              <div key={t} className={`tab ${tab === t ? 'active' : ''}`} onClick={() => setTab(t)}>
+                {t.charAt(0).toUpperCase() + t.slice(1)}
+              </div>
+            ))}
+          </div>
+
+          {tab === 'overview' && (
+            <div className="grid-2">
+              <div>
+                <div className="card">
+                  <div className="card-title">Group Info</div>
+                  {[['Type', group.type], ['Status', group.status], ['Members', (group.members || []).length], ['Founded', formatDate(group.createdAt)]].map(([k, v]) => (
+                    <div key={k} className="info-row"><span className="info-label">{k}</span><span className="info-value">{v}</span></div>
+                  ))}
+                  {group.hood && <div className="info-row"><span className="info-label">Territory</span><span className="info-value">{group.hood}</span></div>}
+                </div>
+                {(group.attributes || []).length > 0 && (
+                  <div className="card">
+                    <div className="card-title">Attributes</div>
+                    {(group.attributes || []).map(a => <span key={a} className="tag tag-attr">{a}</span>)}
+                  </div>
+                )}
+                {(group.businesses || []).length > 0 && (
+                  <div className="card">
+                    <div className="card-title">Businesses</div>
+                    {(group.businesses || []).map(b => <span key={b} className="tag tag-biz">{b}</span>)}
+                  </div>
+                )}
+              </div>
+              <div>
+                <div className="card">
+                  <div className="card-title">Hierarchy</div>
+                  {memberRoles.map(role => {
+                    const ms = (group.members || []).filter(m => m.role === role);
+                    if (!ms.length) return null;
+                    return (
+                      <div key={role} style={{ marginBottom: 12 }}>
+                        <div style={{ fontSize: 9, color: 'var(--text-muted)', letterSpacing: '0.18em', fontFamily: 'Poppins,sans-serif', fontWeight: 800, textTransform: 'uppercase', marginBottom: 8 }}>{role}</div>
+                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+                          {ms.map(m => (
+                            <div key={m.id} style={{ background: '#f5f5f5', border: '1px solid rgba(0,0,0,0.08)', padding: '7px 14px', borderRadius: 8 }}>
+                              <div style={{ fontSize: 13, fontWeight: 500, color: 'var(--primary)' }}>{m.name}</div>
+                              {m.phone && <div style={{ fontSize: 10, color: 'var(--text-muted)', marginTop: 2 }}>{m.phone}</div>}
+                            </div>
+                          ))}
+                        </div>
+                        <div className="divider" />
+                      </div>
+                    );
+                  })}
+                  {!(group.members || []).length && <div className="empty-state"><div className="glyph">—</div><p>No members</p></div>}
+                </div>
+                {group.status === 'Blacklisted' && group.blacklistReason && (
+                  <div className="card" style={{ border: '1px solid rgba(220,38,38,0.20)', background: 'rgba(220,38,38,0.05)' }}>
+                    <div className="card-title" style={{ color: 'var(--error)' }}>Blacklisted</div>
+                    <p style={{ fontSize: 12.5, color: 'var(--text-secondary)', lineHeight: 1.6 }}>{group.blacklistReason}</p>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+
+          {tab === 'members' && (
+            <div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 18 }}>
+                <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>{(group.members || []).length} members</span>
+                <button className="btn btn-gold btn-sm" onClick={() => { setEditMember(null); setShowMember(true); }}>+ Add Member</button>
+              </div>
+              {!sortedMembers.length && <div className="empty-state"><div className="glyph">—</div><p>No members yet</p></div>}
+              {sortedMembers.map(m => (
+                <div key={m.id} className="member-row">
+                  <div className="member-info">
+                    <div className="member-avatar">{getInitials(m.name)}</div>
+                    <div>
+                      <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--primary)' }}>{m.name}</div>
+                      <div style={{ display: 'flex', gap: 10, marginTop: 2, flexWrap: 'wrap' }}>
+                        {m.phone && <a href={`tel:${m.phone}`} style={{ fontSize: 11, color: 'var(--primary)', textDecoration: 'none' }} onClick={e => e.stopPropagation()}>☎ {m.phone}</a>}
+                        <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>Joined {formatDate(m.joinedAt)}</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+                    <div style={{ width: 160 }}>
+                      <Combobox value={m.role} onChange={role => updateMemberRole(group.id, m.id, role)} options={memberRoles} placeholder="Role..." />
+                    </div>
+                    <button className="btn btn-ghost btn-sm" onClick={() => { setEditMember(m); setShowMember(true); }}>Edit</button>
+                    <button className="btn btn-danger btn-sm" onClick={() => confirmAction('Yakin ingin menghapus member ini?', () => removeMember(group.id, m.id))}>Remove</button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {tab === 'notes' && (
+            <div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 18 }}>
+                <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>{(group.notes || []).length} notes</span>
+                <button className="btn btn-gold btn-sm" onClick={() => setShowNote(true)}>+ Add Note</button>
+              </div>
+              {!(group.notes || []).length && <div className="empty-state"><div className="glyph">—</div><p>No notes yet</p></div>}
+              {(group.notes || []).map(n => (
+                <div key={n.id} className="note-card" style={{ position: 'relative' }}>
+                  <button className="btn btn-ghost btn-sm" style={{ position: 'absolute', top: 12, right: 12, padding: '4px 8px', color: 'var(--error)' }} onClick={() => confirmAction('Yakin ingin menghapus catatan ini?', () => removeNote(group.id, n.id))}>Delete</button>
+                  <p style={{ fontSize: 13, lineHeight: 1.7, color: 'rgba(0,0,0,0.65)', paddingRight: 60 }}>{n.message}</p>
+                  <div className="note-meta" style={{ marginTop: 12 }}>
+                    <span>{formatDate(n.createdAt)}</span>
+                    <span>by <strong style={{ color: 'var(--primary)' }}>{n.createdBy}</strong></span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {tab === 'storyline' && (
+            <div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 18 }}>
+                <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>{(group.storylines || []).length} entries</span>
+                <button className="btn btn-gold btn-sm" onClick={() => setShowStoryline(true)}>+ Add Entry</button>
+              </div>
+              {!(group.storylines || []).length && <div className="empty-state"><div className="glyph">—</div><p>No storyline entries yet</p></div>}
+              {(group.storylines || []).map(s => (
+                <div key={s.id} className="storyline-card" style={{ position: 'relative' }}>
+                  <button className="btn btn-ghost btn-sm" style={{ position: 'absolute', top: 16, right: 16, padding: '4px 8px', color: 'var(--error)' }} onClick={() => confirmAction('Yakin ingin menghapus storyline ini?', () => removeStoryline(group.id, s.id))}>Delete</button>
+                  <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: 8, paddingRight: 70 }}>
+                    <div>
+                      <span style={{ fontFamily: 'Poppins,sans-serif', fontSize: 14, fontWeight: 700, color: 'var(--primary)' }}>{s.title}</span>
+                      {s.arc && <span style={{ marginLeft: 10, fontSize: 11, color: 'var(--text-muted)', fontStyle: 'italic' }}>{s.arc}</span>}
+                    </div>
+                    <span style={{ fontSize: 11, color: 'var(--text-muted)', flexShrink: 0, marginLeft: 12 }}>{formatDate(s.date)}</span>
+                  </div>
+                  <p style={{ fontSize: 12.5, color: 'rgba(0,0,0,0.58)', lineHeight: 1.75 }}>{s.content}</p>
+                  {s.createdBy && <div style={{ marginTop: 10, fontSize: 11, color: 'var(--text-muted)' }}>Recorded by <strong style={{ color: 'var(--primary)' }}>{s.createdBy}</strong></div>}
+                </div>
+              ))}
+            </div>
+          )}
+
+          {showMember && <MemberModal groupId={group.id} member={editMember} onClose={() => { setShowMember(false); setEditMember(null); }} />}
+          {showNote && <NoteModal groupId={group.id} onClose={() => setShowNote(false)} />}
+          {showStoryline && <StorylineModal groupId={group.id} onClose={() => setShowStoryline(false)} />}
+          {showBlacklist && <BlacklistModal groupId={group.id} onClose={() => setShowBlacklist(false)} />}
+          {showEdit && <GroupModal group={group} onClose={() => setShowEdit(false)} />}
+        </div>
+      );
+    };
+
+    /* ═══ GROUPS PAGE ═══ */
+    const GroupsPage = ({ onSelect, onLogClick }) => {
+      const { groups, deleteGroup, logs } = useData();
+      const confirmAction = useConfirm();
+      const [showCreate, setShowCreate] = React.useState(false);
+      const [search, setSearch] = React.useState('');
+      const [filterStatus, setFilterStatus] = React.useState('');
+      const [filterType, setFilterType] = React.useState('');
+      const [viewMode, setViewMode] = React.useState('list');
+
+      const filtered = groups.filter(g =>
+        g.name?.toLowerCase().includes(search.toLowerCase())
+        && (!filterStatus || g.status === filterStatus)
+        && (!filterType || g.type === filterType)
+      );
+
+      const ViewToggle = () => (
+        <div style={{ display: 'flex', border: '1px solid rgba(0,0,0,0.10)', overflow: 'hidden', borderRadius: 10 }}>
+          {[['list', 'view_list'], ['grid', 'grid_view']].map(([mode, icon]) => (
+            <button key={mode} onClick={() => setViewMode(mode)}
+              style={{
+                background: viewMode === mode ? 'rgba(0,0,0,0.07)' : 'transparent',
+                border: 'none', cursor: 'pointer', padding: '8px 13px',
+                color: viewMode === mode ? 'var(--primary)' : 'rgba(0,0,0,0.35)',
+                transition: 'all 0.15s', borderRight: mode === 'list' ? '1px solid rgba(0,0,0,0.10)' : 'none',
+              }}>
+              <span className="material-symbols-outlined" style={{ fontSize: 16 }}>{icon}</span>
+            </button>
+          ))}
+        </div>
+      );
+
+      return (
+        <div className="content-area">
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 22, flexWrap: 'wrap', gap: 12 }}>
+            <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
+              <div className="search-bar">
+                <span className="material-symbols-outlined" style={{ fontSize: 16, color: 'rgba(0,0,0,0.3)' }}>search</span>
+                <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search..." />
+              </div>
+              <select className="filter-select" value={filterStatus} onChange={e => setFilterStatus(e.target.value)}>
+                <option value="">All Statuses</option>
+                <option>Official</option><option>Trial</option><option>Unofficial</option><option>Blacklisted</option>
+              </select>
+              <select className="filter-select" value={filterType} onChange={e => setFilterType(e.target.value)}>
+                <option value="">All Types</option>
+                <option>Gang</option><option>MC</option><option>Family</option><option>Crew</option><option>Cartel</option><option>Syndicate</option>
+              </select>
+              <ViewToggle />
+            </div>
+            <button className="btn btn-gold" onClick={() => setShowCreate(true)}>
+              <span className="material-symbols-outlined" style={{ fontSize: 16 }}>add</span>
+              New Group
+            </button>
+          </div>
+
+          {viewMode === 'list' ? (
+            <div className="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Group</th><th>Type</th><th>Status</th><th>Territory</th><th>Businesses</th><th>Members</th><th>Founded</th><th></th></tr>
+                </thead>
+                <tbody>
+                  {!filtered.length && (
+                    <tr><td colSpan={8} style={{ textAlign: 'center', color: 'var(--text-muted)', padding: 44, fontFamily: 'Poppins,sans-serif', letterSpacing: '0.1em', textTransform: 'uppercase', fontSize: 10 }}>No groups found</td></tr>
+                  )}
+                  {filtered.map(g => (
+                    <tr key={g.id} style={{ cursor: 'pointer' }} onClick={() => onSelect(g.id)}>
+                      <td>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+                          <div className="group-logo">
+                            {g.logo ? <img src={g.logo} alt="" onError={e => { e.target.style.display = 'none' }} /> : getInitials(g.name)}
+                          </div>
+                          <div>
+                            <div style={{ fontWeight: 700, fontSize: 13.5, fontFamily: 'Poppins,sans-serif', color: 'var(--primary)' }}>{g.name}</div>
+                            <div style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 1 }}>{g.description?.slice(0, 40)}{g.description?.length > 40 ? '…' : ''}</div>
+                          </div>
+                        </div>
+                      </td>
+                      <td><span className="badge b-type">{g.type}</span></td>
+                      <td><span className={`badge ${getStatusBadge(g.status)}`}><span className={`dot ${getDotClass(g.status)}`} />{g.status}</span></td>
+                      <td style={{ fontSize: 12, color: 'var(--text-muted)' }}>{g.hood || '—'}</td>
+                      <td>
+                        {(g.businesses || []).length > 0 ? (
+                          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
+                            {(g.businesses || []).slice(0, 2).map(b => (
+                              <span key={b} className="tag tag-biz" style={{ margin: 0, fontSize: 9, padding: '2px 8px' }}>{b}</span>
+                            ))}
+                            {(g.businesses || []).length > 2 && (
+                              <span style={{ fontSize: 10, color: 'var(--text-muted)', lineHeight: '18px' }}>+{(g.businesses || []).length - 2}</span>
+                            )}
+                          </div>
+                        ) : <span style={{ color: 'var(--text-muted)', fontSize: 12 }}>—</span>}
+                      </td>
+                      <td><span style={{ color: 'var(--primary)', fontWeight: 700, fontFamily: 'JetBrains Mono,monospace' }}>{(g.members || []).length}</span></td>
+                      <td style={{ color: 'var(--text-muted)', fontSize: 11 }}>{formatDate(g.createdAt)}</td>
+                      <td onClick={e => e.stopPropagation()}>
+                        <button className="btn btn-danger btn-sm" onClick={() => confirmAction('Yakin ingin menghapus kelompok ini beserta seluruh data di dalamnya?', () => deleteGroup(g.id))}>Delete</button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : (
+            <div>
+              {!filtered.length && <div className="empty-state"><div className="glyph">—</div><p>No groups found</p></div>}
+              <div className="groups-grid">
+                {filtered.map(g => (
+                  <div key={g.id} className="group-card" onClick={() => onSelect(g.id)}>
+                    <div className="group-card-header">
+                      <div className="group-card-logo">
+                        {g.logo ? <img src={g.logo} alt="" onError={e => { e.target.style.display = 'none' }} /> : getInitials(g.name)}
+                      </div>
+                      <div style={{ flex: 1, minWidth: 0 }}>
+                        <div className="group-card-name">{g.name}</div>
+                        <div className="group-card-meta">{g.type}{g.hood ? ` · ${g.hood}` : ''}</div>
+                      </div>
+                    </div>
+                    {g.description && (
+                      <p style={{ fontSize: 12, color: 'var(--text-muted)', lineHeight: 1.6, marginBottom: 12 }}>
+                        {g.description.slice(0, 80)}{g.description.length > 80 ? '…' : ''}
+                      </p>
+                    )}
+                    {(g.businesses || []).length > 0 && (
+                      <div style={{ marginBottom: 10 }}>
+                        <div style={{ fontSize: 9, color: 'var(--text-muted)', letterSpacing: '0.15em', fontFamily: 'Poppins,sans-serif', fontWeight: 800, textTransform: 'uppercase', marginBottom: 6 }}>Businesses</div>
+                        {(g.businesses || []).slice(0, 3).map(b => <span key={b} className="tag tag-biz" style={{ fontSize: 8, padding: '2px 8px' }}>{b}</span>)}
+                        {(g.businesses || []).length > 3 && <span style={{ fontSize: 10, color: 'var(--text-muted)' }}>+{(g.businesses || []).length - 3}</span>}
+                      </div>
+                    )}
+                    {(g.attributes || []).length > 0 && (
+                      <div style={{ marginBottom: 10 }}>
+                        {(g.attributes || []).slice(0, 3).map(a => <span key={a} className="tag tag-attr" style={{ fontSize: 8, padding: '2px 8px' }}>{a}</span>)}
+                        {(g.attributes || []).length > 3 && <span style={{ fontSize: 10, color: 'var(--text-muted)' }}>+{(g.attributes || []).length - 3}</span>}
+                      </div>
+                    )}
+                    <div className="group-card-footer">
+                      <span className={`badge ${getStatusBadge(g.status)}`}><span className={`dot ${getDotClass(g.status)}`} />{g.status}</span>
+                      <span style={{ fontSize: 11, color: 'var(--text-muted)', fontFamily: 'JetBrains Mono,monospace' }}>
+                        <span style={{ color: 'var(--primary)', fontWeight: 700 }}>{(g.members || []).length}</span> members
+                      </span>
+                      <button className="btn btn-danger btn-sm" style={{ padding: '4px 8px', fontSize: 9 }}
+                        onClick={e => { e.stopPropagation(); confirmAction('Yakin ingin menghapus kelompok ini beserta seluruh data di dalamnya?', () => deleteGroup(g.id)); }}>Del</button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+          <div style={{ marginTop: 40, marginBottom: 22 }}>
+            <h2 style={{ fontFamily: 'Poppins,sans-serif', fontSize: 18, fontWeight: 700, color: 'var(--primary)', marginBottom: 16 }}>Group Logs</h2>
+            <div className="card">
+              {(logs || []).filter(l => l.groupId).length === 0 && <div className="empty-state"><div className="glyph">—</div><p>No group logs found</p></div>}
+              {(logs || []).filter(l => l.groupId).slice(0, 10).map((log, i, arr) => {
+                const groupObj = groups.find(g => g.id === log.groupId);
+                const groupName = groupObj ? groupObj.name : 'UNKNOWN GROUP';
+                const logo = groupObj?.logo;
+                return (
+                  <div key={log.id} style={{ display: 'flex', gap: 14, padding: '16px 0', borderBottom: i === arr.length - 1 ? 'none' : '1px solid rgba(0,0,0,0.06)', cursor: 'pointer' }} onClick={() => onLogClick && onLogClick(log)}>
+                    <div style={{ width: 40, height: 40, flexShrink: 0, borderRadius: 10, background: 'rgba(0,0,0,0.04)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 18, color: 'var(--primary)', overflow: 'hidden' }}>
+                      {logo ? <img src={logo} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} onError={e => { e.target.style.display = 'none' }} /> : (log.icon || '◈')}
+                    </div>
+                    <div style={{ flex: 1 }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
+                        <div style={{ fontSize: 13.5, color: 'var(--on-surface)', fontFamily: 'Poppins,sans-serif', fontWeight: 600 }}>
+                          {log.msg}
+                        </div>
+                        <span className="badge" style={{ fontSize: 9, padding: '2px 6px', background: 'rgba(59,130,246,0.1)', color: 'var(--blue-light)', border: 'none' }}>
+                          {groupName}
+                        </span>
+                      </div>
+                      {log.detail && (
+                        <div style={{ fontSize: 12, color: 'var(--text-secondary)', background: 'rgba(0,0,0,0.02)', padding: '6px 10px', borderRadius: 6, marginBottom: 6, borderLeft: '2px solid rgba(0,0,0,0.1)' }}>
+                          {log.detail}
+                        </div>
+                      )}
+                      <div style={{ fontSize: 11, color: 'var(--text-muted)', fontFamily: 'JetBrains Mono,monospace' }}>
+                        {formatDate(log.createdAt)} {log.createdAt?.toDate ? ` at ${log.createdAt.toDate().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}` : ''}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+          {showCreate && <GroupModal onClose={() => setShowCreate(false)} />}
+        </div>
+      );
+    };
+
+    /* ═══ DASHBOARD ═══ */
+    const DashboardPage = ({ onSelectGroup }) => {
+      const { groups, tasks } = useData();
+      const counts = {
+        total: groups.length,
+        official: groups.filter(g => g.status === 'Official').length,
+        trial: groups.filter(g => g.status === 'Trial').length,
+        unofficial: groups.filter(g => g.status === 'Unofficial').length,
+        blacklisted: groups.filter(g => g.status === 'Blacklisted').length,
+      };
+      const totalMembers = groups.reduce((s, g) => s + (g.members || []).length, 0);
+      const activeTasks = tasks.filter(t => t.status === 'in_progress').length;
+      const recent = [...groups].sort((a, b) => new Date(b.createdAt?.toDate?.() ?? b.createdAt) - new Date(a.createdAt?.toDate?.() ?? a.createdAt)).slice(0, 5);
+
+      return (
+        <div className="content-area">
+          <div className="bento-grid" style={{ marginBottom: 28 }}>
+            <div className="bento-card">
+              <div className="bento-card-top">
+                <div><div className="bento-label">Active Groups</div><div className="bento-value">{counts.official}</div></div>
+                <span className="material-symbols-outlined bento-icon" style={{ color: 'var(--primary)' }}>groups</span>
+              </div>
+              <div className="bento-footer"><div className="pulse-dot" /><span className="bento-footer-text">{totalMembers} total operatives</span></div>
+            </div>
+            <div className="bento-card">
+              <div className="bento-card-top">
+                <div><div className="bento-label">Total Groups</div><div className="bento-value">{counts.total}</div></div>
+                <div style={{ background: 'rgba(255,255,255,0.05)', borderRadius: 10, width: 40, height: 40, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <span className="material-symbols-outlined bento-icon" style={{ opacity: 1, fontSize: 22, color: '#a78bfa !important' }}>groups_3</span>
+                </div>
+              </div>
+              <div>
+                <div className="bento-progress-track">
+                  <div className="bento-progress-fill" style={{ width: '100%', background: 'linear-gradient(90deg, #60a5fa, #a855f7)' }} />
+                </div>
+              </div>
+            </div>
+            <div className="bento-card gold-card">
+              <div className="bento-card-top">
+                <div><div className="bento-label dark">Active Tasks</div><div className="bento-value dark">{activeTasks.toString().padStart(2, '0')}</div></div>
+                <span className="material-symbols-outlined bento-icon" style={{ color: 'rgba(255,255,255,0.5)' }}>security</span>
+              </div>
+              <div className="bento-footer"><div className="pulse-dot dark" /><span className="bento-footer-text dark">{tasks.length} total board tasks</span></div>
+            </div>
+          </div>
+
+          <div className="stats-grid" style={{ marginBottom: 28 }}>
+            <div className="stat-card"><div className="stat-label">Official</div><div className="stat-value">{counts.official}</div><div className="stat-sub">Recognized groups</div></div>
+            <div className="stat-card"><div className="stat-label">Trial Period</div><div className="stat-value white">{counts.trial}</div><div className="stat-sub">Under evaluation</div></div>
+            <div className="stat-card"><div className="stat-label">Unofficial</div><div className="stat-value white">{counts.unofficial}</div><div className="stat-sub">Not yet recognized</div></div>
+            <div className="stat-card red-accent"><div className="stat-label">Blacklisted</div><div className="stat-value red">{counts.blacklisted}</div><div className="stat-sub">Banned groups</div></div>
+          </div>
+
+          <div className="grid-2">
+            <div className="card dark-card">
+              <div className="card-title">Recent Groups</div>
+              {!recent.length && <div className="empty-state"><div className="glyph">—</div><p>No groups yet</p></div>}
+              {recent.map(g => (
+                <div key={g.id} style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '11px 0', borderBottom: '1px solid rgba(255,255,255,0.05)', cursor: 'pointer' }} onClick={() => onSelectGroup(g.id)}>
+                  <div className="group-logo" style={{ width: 32, height: 32, fontSize: 12 }}>
+                    {g.logo ? <img src={g.logo} alt="" /> : getInitials(g.name)}
+                  </div>
+                  <div style={{ flex: 1 }}>
+                    <div style={{ fontSize: 13, fontWeight: 700, fontFamily: 'Poppins,sans-serif', color: '#ffffff' }}>{g.name}</div>
+                    <div style={{ fontSize: 10, color: 'rgba(255,255,255,0.5)', letterSpacing: '0.05em' }}>{g.type} · {(g.members || []).length} members{g.hood ? ` · ${g.hood}` : ''}</div>
+                  </div>
+                  <span className={`badge ${getStatusBadge(g.status)}`}>{g.status}</span>
+                </div>
+              ))}
+            </div>
+            <div className="card dark-card">
+              <div className="card-title">Status Distribution</div>
+              {[{ label: 'Official', count: counts.official, color: '#34d399' }, { label: 'Trial Period', count: counts.trial, color: '#fcd34d' }, { label: 'Unofficial', count: counts.unofficial, color: '#a78bfa' }, { label: 'Blacklisted', count: counts.blacklisted, color: '#f87171' }].map(({ label, count, color }) => (
+                <div key={label} style={{ marginBottom: 20 }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8, fontSize: 10, fontFamily: 'Poppins,sans-serif', alignItems: 'flex-end', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+                    <span style={{ color: 'rgba(255,255,255,0.6)', fontWeight: 600 }}>{label}</span>
+                    <div style={{ textAlign: 'right' }}>
+                      <span style={{ color, fontWeight: 800, fontFamily: 'JetBrains Mono,monospace', fontSize: 12, marginRight: 8, textShadow: `0 0 8px ${color}80` }}>{counts.total ? Math.round((count / counts.total) * 100) : 0}%</span>
+                    </div>
+                  </div>
+                  <div style={{ height: 8, background: 'rgba(255,255,255,0.06)', borderRadius: 10, boxShadow: 'inset 0 1px 3px rgba(0,0,0,0.3)' }}>
+                    <div style={{ height: '100%', width: counts.total ? `${(count / counts.total) * 100}%` : '0%', background: `linear-gradient(90deg, ${color}, ${color}dd)`, transition: 'width 0.8s cubic-bezier(0.4, 0, 0.2, 1)', borderRadius: 10, boxShadow: `0 0 10px ${color}40` }} />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      );
+    };
+
+    /* ═══ MEMBERS PAGE ═══ */
+    const MembersPage = () => {
+      const { groups } = useData();
+      const [search, setSearch] = React.useState('');
+      const [filterGroup, setFilterGroup] = React.useState('');
+
+      const allMembers = groups.flatMap(g => (g.members || []).map(m => ({ ...m, groupName: g.name, groupId: g.id, groupType: g.type })));
+      const filtered = allMembers.filter(m =>
+        (m.name?.toLowerCase().includes(search.toLowerCase()) || m.groupName?.toLowerCase().includes(search.toLowerCase()))
+        && (!filterGroup || m.groupId === filterGroup)
+      );
+
+      return (
+        <div className="content-area">
+          <div style={{ display: 'flex', gap: 10, marginBottom: 22, flexWrap: 'wrap', alignItems: 'center' }}>
+            <div className="search-bar">
+              <span className="material-symbols-outlined" style={{ fontSize: 16, color: 'rgba(0,0,0,0.3)' }}>search</span>
+              <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search members or groups..." />
+            </div>
+            <select className="filter-select" value={filterGroup} onChange={e => setFilterGroup(e.target.value)}>
+              <option value="">All Groups</option>
+              {groups.map(g => (
+                <option key={g.id} value={g.id}>{g.name}</option>
+              ))}
+            </select>
+            {filterGroup && (
+              <button className="btn btn-ghost btn-sm" onClick={() => setFilterGroup('')}>
+                <span className="material-symbols-outlined" style={{ fontSize: 14 }}>close</span>
+                Clear Filter
+              </button>
+            )}
+            <span style={{ fontSize: 11, color: 'var(--text-muted)', fontFamily: 'Poppins,sans-serif', letterSpacing: '0.08em', textTransform: 'uppercase', marginLeft: 'auto' }}>
+              {filtered.length} member{filtered.length !== 1 ? 's' : ''} found
+            </span>
+          </div>
+          <div className="table-wrap">
+            <table>
+              <thead><tr><th>Member</th><th>Group</th><th>Type</th><th>Role</th><th>Phone</th><th>Joined</th></tr></thead>
+              <tbody>
+                {!filtered.length && <tr><td colSpan={6} style={{ textAlign: 'center', color: 'var(--text-muted)', padding: 44, fontFamily: 'Poppins,sans-serif', letterSpacing: '0.1em', textTransform: 'uppercase', fontSize: 10 }}>No members found</td></tr>}
+                {filtered.map(m => (
+                  <tr key={m.id}>
+                    <td><div style={{ display: 'flex', alignItems: 'center', gap: 12 }}><div className="member-avatar">{getInitials(m.name)}</div><span style={{ fontWeight: 600, fontFamily: 'Poppins,sans-serif', color: 'var(--primary)' }}>{m.name}</span></div></td>
+                    <td style={{ color: 'rgba(0,0,0,0.55)' }}>{m.groupName}</td>
+                    <td><span className="badge b-type">{m.groupType}</span></td>
+                    <td><span className="badge b-role">{m.role}</span></td>
+                    <td>{m.phone ? <a href={`tel:${m.phone}`} style={{ color: 'var(--primary)', textDecoration: 'none', fontSize: 12 }}>{m.phone}</a> : <span style={{ color: 'var(--text-muted)' }}>—</span>}</td>
+                    <td style={{ color: 'var(--text-muted)', fontSize: 11 }}>{formatDate(m.joinedAt)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      );
+    };
+
+    /* ═══ LOGS PAGE ═══ */
+    const LogsPage = ({ onLogClick }) => {
+      const { logs, groups, clearAllLogs } = useData();
+      const confirmAction = useConfirm();
+      return (
+        <div className="content-area">
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 22 }}>
+            <h2 style={{ fontFamily: 'Poppins,sans-serif', fontSize: 18, fontWeight: 700, color: 'var(--primary)' }}>System Logs</h2>
+            {(logs || []).length > 0 && <button className="btn btn-outline" style={{ color: 'var(--error)', borderColor: 'rgba(220,38,38,0.2)' }} onClick={() => confirmAction('Hapus SELURUH logs secara permanen?', clearAllLogs)}>Clear All Logs</button>}
+          </div>
+          <div className="card">
+            {!(logs || []).length && <div className="empty-state"><div className="glyph">—</div><p>No logs found</p></div>}
+            {(logs || []).map((log, i) => {
+              const groupObj = log.groupId ? groups.find(g => g.id === log.groupId) : null;
+              const groupName = groupObj ? groupObj.name : 'SYSTEM BOARD';
+              const isGroupLog = !!log.groupId;
+              const logo = groupObj?.logo || (isGroupLog ? null : 'https://i.ibb.co.com/v4GmRjLj/Hitam-Oranye-Lingkaran-Paguyuban-Kelas-Logo.png');
+              return (
+                <div key={log.id} style={{ display: 'flex', gap: 14, padding: '16px 0', borderBottom: i === logs.length - 1 ? 'none' : '1px solid rgba(0,0,0,0.06)', cursor: 'pointer' }} onClick={() => onLogClick && onLogClick(log)}>
+                  <div style={{ width: 40, height: 40, flexShrink: 0, borderRadius: 10, background: 'rgba(0,0,0,0.04)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 18, color: 'var(--primary)', overflow: 'hidden' }}>
+                    {logo ? <img src={logo} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} onError={e => { e.target.style.display = 'none' }} /> : (log.icon || '◈')}
+                  </div>
+                  <div style={{ flex: 1 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
+                      <div style={{ fontSize: 13.5, color: 'var(--on-surface)', fontFamily: 'Poppins,sans-serif', fontWeight: 600 }}>
+                        {log.msg}
+                      </div>
+                      <span className="badge" style={{ fontSize: 9, padding: '2px 6px', background: isGroupLog ? 'rgba(59,130,246,0.1)' : 'rgba(234,179,8,0.1)', color: isGroupLog ? 'var(--blue-light)' : 'var(--amber-light)', border: 'none' }}>
+                        {groupName}
+                      </span>
+                    </div>
+                    {log.detail && (
+                      <div style={{ fontSize: 12, color: 'var(--text-secondary)', background: 'rgba(0,0,0,0.02)', padding: '6px 10px', borderRadius: 6, marginBottom: 6, borderLeft: '2px solid rgba(0,0,0,0.1)' }}>
+                        {log.detail}
+                      </div>
+                    )}
+                    <div style={{ fontSize: 11, color: 'var(--text-muted)', fontFamily: 'JetBrains Mono,monospace' }}>
+                      {formatDate(log.createdAt)} {log.createdAt?.toDate ? ` at ${log.createdAt.toDate().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}` : ''}
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      );
+    };
+
+    /* ═══ HT BOARD PAGE ═══ */
+    const BoardPage = () => {
+      const { tasks, deleteTask, updateTask, groups } = useData();
+      const confirmAction = useConfirm();
+      const [showTask, setShowTask] = React.useState(false);
+      const [editTask, setEditTask] = React.useState(null);
+      const [showUpdate, setShowUpdate] = React.useState(null);
+      const [filterStatus, setFilterStatus] = React.useState('all');
+      const [filterScope, setFilterScope] = React.useState('all');
+      const [search, setSearch] = React.useState('');
+
+      const PRIORITY_ORDER = { critical: 0, high: 1, normal: 2, low: 3 };
+      const PRIORITY_COLOR = { critical: 'var(--error)', high: 'var(--amber-light)', normal: 'rgba(0,0,0,0.5)', low: 'var(--text-muted)' };
+      const PRIORITY_BG = { critical: 'rgba(220,38,38,0.06)', high: 'rgba(180,83,9,0.06)', normal: '#ffffff', low: '#fafafa' };
+
+      const STATUS_BG = {
+        todo: '#ffffff',
+        in_progress: 'rgba(180,83,9,0.05)',
+        on_hold: 'rgba(109,40,217,0.05)',
+        review: 'rgba(29,78,216,0.05)',
+        completed: 'rgba(21,128,61,0.05)',
+        cancelled: 'rgba(220,38,38,0.05)',
+      };
+
+      const getTargetChips = (task) => {
+        if (task.targetScope === 'hightable') return [{ label: 'High Table', color: 'var(--primary)' }];
+        if (task.targetScope === 'all') return [{ label: 'All Groups', color: 'var(--green-light)' }];
+        if (task.targetScope === 'specific') {
+          return (task.targetGroups || []).map(id => ({
+            label: groups.find(g => g.id === id)?.name || id,
+            color: 'var(--gold)',
+          }));
+        }
+        return [];
+      };
+
+      const isOverdue = (t) => t.deadline && new Date(t.deadline) < new Date() && t.status !== 'completed' && t.status !== 'cancelled';
+
+      const filtered = tasks
+        .filter(t =>
+          (filterStatus === 'all' || t.status === filterStatus)
+          && (filterScope === 'all' || t.targetScope === filterScope)
+          && (!search || t.title?.toLowerCase().includes(search.toLowerCase()))
+        )
+        .sort((a, b) => (PRIORITY_ORDER[a.priority] ?? 2) - (PRIORITY_ORDER[b.priority] ?? 2));
+
+      const statusCounts = {};
+      TASK_STATUSES.forEach(s => { statusCounts[s.value] = tasks.filter(t => t.status === s.value).length; });
+
+      const quickStatus = async (task, newStatus) => {
+        await updateTask(task.id, { ...task, status: newStatus });
+      };
+
+      return (
+        <div className="content-area">
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 22, flexWrap: 'wrap', gap: 12 }}>
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+              <div className="search-bar" style={{ width: 220 }}>
+                <span className="material-symbols-outlined" style={{ fontSize: 16, color: 'rgba(0,0,0,0.3)' }}>search</span>
+                <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search tasks..." />
+              </div>
+              <select className="filter-select" value={filterStatus} onChange={e => setFilterStatus(e.target.value)}>
+                <option value="all">All Statuses</option>
+                {TASK_STATUSES.map(s => <option key={s.value} value={s.value}>{s.label}</option>)}
+              </select>
+              <select className="filter-select" value={filterScope} onChange={e => setFilterScope(e.target.value)}>
+                <option value="all">All Targets</option>
+                <option value="hightable">High Table</option>
+                <option value="specific">Kelompok Tertentu</option>
+                <option value="all_groups">Semua Kelompok</option>
+              </select>
+            </div>
+            <button className="btn btn-gold" onClick={() => { setEditTask(null); setShowTask(true); }}>
+              <span className="material-symbols-outlined" style={{ fontSize: 16 }}>add</span>
+              New Task
+            </button>
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6,1fr)', gap: 10, marginBottom: 24 }}>
+            {TASK_STATUSES.map(s => (
+              <div key={s.value}
+                style={{
+                  background: filterStatus === s.value ? 'rgba(0,0,0,0.06)' : '#ffffff',
+                  border: filterStatus === s.value ? '1px solid rgba(0,0,0,0.2)' : '1px solid rgba(0,0,0,0.08)',
+                  padding: '14px 16px', cursor: 'pointer', transition: 'all 0.15s', borderRadius: 12,
+                  boxShadow: '0 1px 4px rgba(0,0,0,0.04)',
+                }}
+                onClick={() => setFilterStatus(filterStatus === s.value ? 'all' : s.value)}>
+                <div style={{ fontSize: 9, fontFamily: 'Poppins,sans-serif', fontWeight: 800, letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: 6 }}>{s.label}</div>
+                <div style={{ fontSize: 24, fontWeight: 700, fontFamily: 'Poppins,sans-serif', color: filterStatus === s.value ? 'var(--primary)' : 'var(--on-surface)' }}>{statusCounts[s.value] || 0}</div>
+              </div>
+            ))}
+          </div>
+
+          {!filtered.length && <div className="empty-state"><div className="glyph">📋</div><p>No tasks found</p></div>}
+
+          {filtered.map(task => {
+            const statusInfo = getTaskStatusInfo(task.status);
+            const chips = getTargetChips(task);
+            const overdue = isOverdue(task);
+            return (
+              <div key={task.id} className="task-card"
+                style={{
+                  borderLeft: `2px solid ${PRIORITY_COLOR[task.priority || 'normal']}`,
+                  background: STATUS_BG[task.status] || '#ffffff'
+                }}>
+                <div className="task-card-header">
+                  <div style={{ flex: 1 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8, flexWrap: 'wrap' }}>
+                      {task.priority && task.priority !== 'normal' && (
+                        <span style={{
+                          fontSize: 8, fontFamily: 'Poppins,sans-serif', fontWeight: 800, letterSpacing: '0.2em',
+                          textTransform: 'uppercase', color: PRIORITY_COLOR[task.priority],
+                          background: 'rgba(0,0,0,0.04)', padding: '2px 8px', borderRadius: 4,
+                          border: `1px solid ${PRIORITY_COLOR[task.priority]}33`,
+                        }}>
+                          {task.priority === 'critical' ? '🔴' : task.priority === 'high' ? '🟠' : ''} {task.priority}
+                        </span>
+                      )}
+                      <span className={`badge ${statusInfo.badge}`}>{statusInfo.label}</span>
+                      {overdue && (
+                        <span style={{ fontSize: 9, fontFamily: 'Poppins,sans-serif', fontWeight: 800, letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--error)', padding: '2px 8px', background: 'rgba(220,38,38,0.07)', border: '1px solid rgba(220,38,38,0.20)', borderRadius: 4 }}>
+                          ⚠ Overdue
+                        </span>
+                      )}
+                    </div>
+                    <div className="task-card-title">{task.title}</div>
+                    {task.whatToDo && (
+                      <div style={{ fontSize: 12.5, color: 'rgba(0,0,0,0.50)', lineHeight: 1.65, marginTop: 6 }}>{task.whatToDo}</div>
+                    )}
+                    {task.description && task.description !== task.whatToDo && (
+                      <div style={{ fontSize: 12, color: 'rgba(0,0,0,0.38)', lineHeight: 1.6, marginTop: 4, fontStyle: 'italic' }}>{task.description}</div>
+                    )}
+                  </div>
+                  <div style={{ display: 'flex', gap: 6, flexShrink: 0, marginLeft: 16, flexDirection: 'column', alignItems: 'flex-end' }}>
+                    <div style={{ display: 'flex', gap: 6 }}>
+                      <button className="btn btn-ghost btn-sm" onClick={() => { setEditTask(task); setShowTask(true); }}>Edit</button>
+                      <button className="btn btn-danger btn-sm" onClick={() => confirmAction(`Hapus task "${task.title}"?`, () => deleteTask(task.id))}>Del</button>
+                    </div>
+                    <select
+                      className="filter-select"
+                      style={{ fontSize: 9, padding: '4px 10px' }}
+                      value={task.status}
+                      onChange={e => quickStatus(task, e.target.value)}
+                      onClick={e => e.stopPropagation()}>
+                      {TASK_STATUSES.map(s => <option key={s.value} value={s.value}>{s.label}</option>)}
+                    </select>
+                  </div>
+                </div>
+
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 14 }}>
+                  <span style={{ fontSize: 9, color: 'var(--text-muted)', fontFamily: 'Poppins,sans-serif', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', lineHeight: '22px', marginRight: 4 }}>Target:</span>
+                  {chips.map((chip, i) => (
+                    <span key={i} className="task-target-chip">
+                      <span className="task-target-chip-dot" style={{ background: chip.color }} />
+                      {chip.label}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="task-meta-row" style={{ gap: 24 }}>
+                  {task.assignedAt && (
+                    <div className="task-meta-block">
+                      <div className="task-meta-label">Tanggal Diberi</div>
+                      <div className="task-meta-value" style={{ color: 'var(--green-light)', fontWeight: 600, background: 'rgba(22,163,74,0.08)', padding: '3px 8px', borderRadius: 4, display: 'inline-block' }}>{formatDate(task.assignedAt)}</div>
+                    </div>
+                  )}
+                  {task.deadline && (
+                    <div className="task-meta-block">
+                      <div className="task-meta-label">Deadline</div>
+                      <div className="task-meta-value" style={{ color: 'var(--error)', fontWeight: 600, background: 'rgba(220,38,38,0.08)', padding: '3px 8px', borderRadius: 4, display: 'inline-block' }}>{formatDate(task.deadline)}</div>
+                    </div>
+                  )}
+                  {task.pic && (
+                    <div className="task-meta-block">
+                      <div className="task-meta-label">PIC</div>
+                      <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: 'rgba(29,78,216,0.06)', border: '1px solid rgba(37,99,235,0.2)', color: 'var(--blue-light)', fontWeight: 600, padding: '3px 10px 3px 6px', fontSize: 11, borderRadius: 6 }}>
+                        <div style={{ width: 18, height: 18, borderRadius: '50%', background: 'linear-gradient(135deg, #3b82f6, #1d4ed8)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 8, fontWeight: 800, color: '#fff' }}>
+                          {getInitials(task.pic)}
+                        </div>
+                        {task.pic}
+                      </div>
+                    </div>
+                  )}
+                  <button className="btn btn-ghost btn-sm" style={{ marginLeft: 'auto' }} onClick={() => setShowUpdate(task.id)}>
+                    <span className="material-symbols-outlined" style={{ fontSize: 14 }}>add</span>
+                    Update
+                  </button>
+                </div>
+
+                {(task.updates || []).length > 0 && (
+                  <div style={{ marginTop: 14, paddingTop: 14, borderTop: '1px solid rgba(0,0,0,0.06)' }}>
+                    <div style={{ fontSize: 9, color: 'var(--text-muted)', letterSpacing: '0.18em', fontFamily: 'Poppins,sans-serif', fontWeight: 800, textTransform: 'uppercase', marginBottom: 10 }}>
+                      Progress Log ({(task.updates || []).length})
+                    </div>
+                    {(task.updates || []).slice(0, 3).map(u => (
+                      <div key={u.id} className="task-update-row">
+                        <span style={{ color: 'var(--text-muted)', flexShrink: 0, minWidth: 88, fontFamily: 'JetBrains Mono,monospace', fontSize: 10 }}>{formatDate(u.date)}</span>
+                        <span style={{ color: 'rgba(0,0,0,0.55)', lineHeight: 1.5, flex: 1 }}>{u.note}</span>
+                        <span style={{ color: 'var(--primary)', flexShrink: 0, marginLeft: 'auto', fontSize: 10 }}>— {u.by}</span>
+                      </div>
+                    ))}
+                    {(task.updates || []).length > 3 && (
+                      <div style={{ fontSize: 10, color: 'var(--text-muted)', fontFamily: 'Poppins,sans-serif', letterSpacing: '0.1em', marginTop: 4 }}>
+                        +{(task.updates || []).length - 3} more updates
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+
+          {showTask && <TaskModal task={editTask} onClose={() => { setShowTask(false); setEditTask(null); }} />}
+          {showUpdate && <TaskUpdateModal taskId={showUpdate} onClose={() => setShowUpdate(null)} />}
+        </div>
+      );
+    };
+
+    /* ═══ SIDEBAR ═══ */
+    const Sidebar = ({ page, setPage, onLogout, user }) => {
+      const { groups, tasks } = useData();
+      const activeTasks = tasks.filter(t => t.status === 'in_progress').length;
+      const navItems = [
+        { id: 'dashboard', label: 'Dashboard', icon: 'dashboard' },
+        { id: 'groups', label: 'Groups', icon: 'group', badge: groups.length },
+        { id: 'members', label: 'Members', icon: 'security' },
+        { id: 'board', label: 'HT Board', icon: 'task_alt', badge: activeTasks || null },
+        { id: 'logs', label: 'HT Logs', icon: 'history' },
+      ];
+      return (
+        <div className="sidebar">
+          <div className="sidebar-logo">
+            <div className="logo-eyebrow">Vikrama · Kulapati </div>
+            <div className="logo-title">HIGH TABLE</div>
+            <div className="logo-sub">The Head of Kraken</div>
+          </div>
+          <div className="nav-section">
+            <div className="nav-group-label">Navigation</div>
+            {navItems.map(item => (
+              <div key={item.id} className={`nav-item ${page === item.id ? 'active' : ''}`} onClick={() => setPage(item.id)}>
+                <div className="nav-item-left">
+                  <span className="material-symbols-outlined nav-icon" style={{ fontSize: 18 }}>{item.icon}</span>
+                  <span>{item.label}</span>
+                </div>
+                {item.badge ? <span className="nav-badge">{item.badge}</span> : null}
+              </div>
+            ))}
+          </div>
+          <div style={{ padding: '0 12px 8px' }}>
+            <button className="btn btn-ghost" style={{ width: '100%', justifyContent: 'flex-start', gap: 10, fontSize: 10, letterSpacing: '0.12em' }} onClick={onLogout}>
+              <span className="material-symbols-outlined" style={{ fontSize: 16 }}>logout</span>
+              Logout
+            </button>
+          </div>
+          <div className="sidebar-footer">
+            <div className="user-card">
+              <div className="user-monogram">
+                <img
+                  src="https://i.ibb.co.com/v4GmRjLj/Hitam-Oranye-Lingkaran-Paguyuban-Kelas-Logo.png"
+                  alt="logo"
+                  style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '6px' }}
+                />
+              </div>
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <div className="user-name" style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{user?.displayName || 'Admin'}</div>
+                <div className="user-role">Head of Kraken · Vikrama</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    };
+
+    /* ═══ TOPBAR ═══ */
+    const Topbar = ({ page, isDetail, groupName, onNotif, onSettings, notifCount }) => {
+      const titles = { dashboard: 'Dashboard', groups: 'Groups', members: 'Members', board: 'HT Board', logs: 'HT Logs' };
+      return (
+        <div className="topbar">
+          <div className="topbar-left">
+            <div className="topbar-search">
+              <span className="material-symbols-outlined" style={{ fontSize: 16, color: 'rgba(0,0,0,0.3)' }}>search</span>
+              <input placeholder="Search..." />
+            </div>
+            <div className="page-heading">{isDetail ? groupName : (titles[page] || 'High Table')}</div>
+          </div>
+          <div className="topbar-right">
+            <button className="topbar-icon-btn" onClick={onNotif} title="Notifications">
+              <span className="material-symbols-outlined">notifications</span>
+              {notifCount > 0 && <div className="notif-dot" />}
+            </button>
+            <button className="topbar-icon-btn" onClick={onSettings} title="Settings">
+              <span className="material-symbols-outlined">settings</span>
+            </button>
+            <div style={{ width: 1, height: 28, background: 'rgba(0,0,0,0.10)', margin: '0 4px' }} />
+            <div style={{ textAlign: 'right' }}>
+              <div style={{ fontSize: 10, fontFamily: 'Poppins,sans-serif', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--on-surface)' }}>Head of Kraken</div>
+              <div style={{ fontSize: 9, color: 'var(--primary)', fontFamily: 'Poppins,sans-serif', letterSpacing: '0.1em', textTransform: 'uppercase' }}>Vikrama</div>
+            </div>
+            <div style={{ width: 38, height: 38, border: '1px solid rgba(0,0,0,0.10)', background: '#f0f0f0', borderRadius: 9, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
+              <img
+                src="https://i.ibb.co.com/v4GmRjLj/Hitam-Oranye-Lingkaran-Paguyuban-Kelas-Logo.png"
+                alt="logo"
+                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+              />
+            </div>
+          </div>
+        </div>
+      );
+    };
+
+    /* ═══ APP ROOT ═══ */
+    const App = () => {
+      const { user, loading, logout } = useAuth();
+      const { loadingData } = useData();
+      const { unreadCount } = useNotif();
+      const [page, setPage] = React.useState('dashboard');
+      const [selectedGroupId, setSelectedGroupId] = React.useState(null);
+      const [showNotif, setShowNotif] = React.useState(false);
+      const [showSettings, setShowSettings] = React.useState(false);
+      const { groups } = useData();
+
+      if (loading) return (
+        <div className="firebase-loading">
+          <div className="spinner" />
+          <span style={{ color: 'var(--primary)', fontSize: 11, fontFamily: 'Poppins,sans-serif', letterSpacing: '0.2em', textTransform: 'uppercase' }}>Initializing...</span>
+        </div>
+      );
+
+      if (!user) return <LoginPage />;
+
+      if (loadingData) return (
+        <div className="firebase-loading">
+          <div className="spinner" />
+          <span style={{ color: 'var(--primary)', fontSize: 11, fontFamily: 'Poppins,sans-serif', letterSpacing: '0.2em', textTransform: 'uppercase' }}>Loading data...</span>
+        </div>
+      );
+
+      const currentGroup = selectedGroupId ? groups.find(g => g.id === selectedGroupId) : null;
+      const handleSelectGroup = (id) => { setSelectedGroupId(id); setPage('groups'); };
+      const handlePageChange = (p) => { setPage(p); setSelectedGroupId(null); };
+      const handleLogNav = (log) => {
+        if (log.groupId) {
+          handleSelectGroup(log.groupId);
+        } else {
+          setPage('board');
+        }
+      };
+
+      const renderContent = () => {
+        if (page === 'groups' && selectedGroupId) return <GroupDetail groupId={selectedGroupId} onBack={() => setSelectedGroupId(null)} />;
+        switch (page) {
+          case 'dashboard': return <DashboardPage onSelectGroup={handleSelectGroup} />;
+          case 'groups': return <GroupsPage onSelect={id => setSelectedGroupId(id)} onLogClick={handleLogNav} />;
+          case 'members': return <MembersPage />;
+          case 'board': return <BoardPage />;
+          case 'logs': return <LogsPage onLogClick={handleLogNav} />;
+          default: return <DashboardPage onSelectGroup={handleSelectGroup} />;
+        }
+      };
+
+      return (
+        <div className="app-layout">
+          <Sidebar page={page} setPage={handlePageChange} onLogout={logout} user={user} />
+          <div className="main-content">
+            <Topbar
+              page={page}
+              isDetail={!!(page === 'groups' && selectedGroupId)}
+              groupName={currentGroup?.name || ''}
+              onNotif={() => { setShowNotif(v => !v); setShowSettings(false); }}
+              onSettings={() => { setShowSettings(v => !v); setShowNotif(false); }}
+              notifCount={unreadCount}
+            />
+            {renderContent()}
+          </div>
+          {showNotif && <NotifPanel onClose={() => setShowNotif(false)} onNavigate={handleLogNav} />}
+          {showSettings && <SettingsPanel onClose={() => setShowSettings(false)} />}
+        </div>
+      );
+    };
+
+    /* Root */
+    const Root = () => (
+      <ConfirmProvider>
+      <ToastProvider>
+        <SettingsProvider>
+          <AuthProvider>
+            <DataProvider>
+              <NotifProvider>
+                <App />
+              </NotifProvider>
+            </DataProvider>
+          </AuthProvider>
+        </SettingsProvider>
+      </ToastProvider>
+      </ConfirmProvider>
+    );
+
+    ReactDOM.render(<Root />, document.getElementById('root'));
+  </script>
+</body>
+
+</html>
